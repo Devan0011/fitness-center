@@ -5,241 +5,195 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - FitZone</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body data-page="dashboard">
-    <div id="app" class="dark">
-        <nav class="navbar glass-nav">
-            <div class="nav-container">
-                <a href="index.html" class="logo">
-                    <div class="logo-icon"><i class="fas fa-dumbbell"></i></div>
-                    <span>FitZone</span>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-dumbbell"></i></div>
+                <span>FitZone</span>
+            </a>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="sidebar-link active">
+                    <i class="fas fa-th-large"></i> Dashboard
                 </a>
-                <div class="nav-actions">
-                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="#bookings" class="sidebar-link">
+                    <i class="fas fa-calendar-alt"></i> Bookings
+                </a>
+                <a href="#workouts" class="sidebar-link">
+                    <i class="fas fa-dumbbell"></i> Workouts
+                </a>
+                <a href="#diet" class="sidebar-link">
+                    <i class="fas fa-utensils"></i> Diet
+                </a>
+                <a href="#progress" class="sidebar-link">
+                    <i class="fas fa-chart-line"></i> Progress
+                </a>
+                <a href="#settings" class="sidebar-link">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <button id="logout-btn" class="sidebar-link">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-title">
+                    <h1>Welcome back, <span id="user-name">Athlete</span></h1>
+                    <p>Here's your fitness overview</p>
+                </div>
+                <div class="header-actions">
                     <button id="theme-toggle" class="theme-btn"><i class="fas fa-moon"></i></button>
-                    <button id="logout-btn" class="btn btn-ghost">Logout</button>
+                </div>
+            </header>
+
+            <!-- Stats -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-content">
+                        <h3 id="classes-attended">0</h3>
+                        <p>Classes Attended</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                    <div class="stat-content">
+                        <h3 id="streak-days">0</h3>
+                        <p>Day Streak</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-content">
+                        <h3 id="achievements">0</h3>
+                        <p>Achievements</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-content">
+                        <h3 id="hours-trained">0h</h3>
+                        <p>Hours Trained</p>
+                    </div>
                 </div>
             </div>
-        </nav>
 
-        <main class="dashboard">
-            <div class="container">
-                <!-- Profile Section -->
-                <section class="profile-section glass-card">
-                    <div class="profile-header">
-                        <div class="profile-avatar" id="user-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="profile-info">
-                            <h1 id="user-name">Loading...</h1>
-                            <p id="user-email">Loading...</p>
-                            <span class="membership-badge" id="membership-badge">Basic</span>
-                        </div>
-                        <button class="btn btn-ghost" onclick="showEditProfile()">
-                            <i class="fas fa-edit"></i> Edit Profile
+            <!-- Main Grid -->
+            <div class="dashboard-grid">
+                <!-- Upcoming Classes -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calendar-alt"></i> Upcoming Classes</h2>
+                        <button class="btn btn-sm btn-primary" onclick="showBookingModal()">
+                            <i class="fas fa-plus"></i> Book
                         </button>
                     </div>
-                </section>
-
-                <!-- Stats Grid -->
-                <div class="dashboard-stats">
-                    <div class="stat-card glass-card">
-                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
-                        <div class="stat-content">
-                            <h3 id="classes-attended">0</h3>
-                            <p>Classes Attended</p>
-                        </div>
-                    </div>
-                    <div class="stat-card glass-card">
-                        <div class="stat-icon"><i class="fas fa-fire"></i></div>
-                        <div class="stat-content">
-                            <h3 id="streak-days">0</h3>
-                            <p>Day Streak</p>
-                        </div>
-                    </div>
-                    <div class="stat-card glass-card">
-                        <div class="stat-icon"><i class="fas fa-trophy"></i></div>
-                        <div class="stat-content">
-                            <h3 id="achievements">0</h3>
-                            <p>Achievements</p>
-                        </div>
-                    </div>
-                    <div class="stat-card glass-card">
-                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
-                        <div class="stat-content">
-                            <h3 id="hours-trained">0h</h3>
-                            <p>Hours Trained</p>
+                    <div class="card-content" id="upcoming-bookings">
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-times"></i>
+                            <p>No upcoming bookings</p>
+                            <button class="btn btn-sm btn-primary" onclick="showBookingModal()">Book Now</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Main Dashboard Grid -->
-                <div class="dashboard-grid">
-                    <!-- Upcoming Bookings -->
-                    <div class="dashboard-card glass-card">
-                        <div class="card-header">
-                            <h2><i class="fas fa-calendar-alt"></i> Upcoming Classes</h2>
-                            <button class="btn btn-sm btn-primary" onclick="showBookingModal()">
-                                <i class="fas fa-plus"></i> Book Class
-                            </button>
+                <!-- Workout Plan -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-dumbbell"></i> My Workout</h2>
+                        <button class="btn btn-sm btn-ghost" onclick="showWorkoutPlan()">View All</button>
+                    </div>
+                    <div class="card-content" id="workout-plan">
+                        <div class="workout-preview">
+                            <h4>Current: <span id="current-focus">Full Body</span></h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="progress-text">0% Complete</span>
                         </div>
-                        <div class="card-content" id="upcoming-bookings">
-                            <div class="empty-state">
-                                <i class="fas fa-calendar-times"></i>
-                                <p>No upcoming bookings</p>
-                                <button class="btn btn-primary" onclick="showBookingModal()">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Diet Plan -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-utensils"></i> Diet Plan</h2>
+                    </div>
+                    <div class="card-content" id="diet-plan">
+                        <div class="meal-list">
+                            <div class="meal-item">
+                                <span class="meal-time">Breakfast</span>
+                                <span class="meal-calories">450 kcal</span>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">Lunch</span>
+                                <span class="meal-calories">620 kcal</span>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">Dinner</span>
+                                <span class="meal-calories">580 kcal</span>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Workout Plans -->
-                    <div class="dashboard-card glass-card">
-                        <div class="card-header">
-                            <h2><i class="fas fa-dumbbell"></i> My Workout Plan</h2>
-                            <button class="btn btn-sm btn-ghost" onclick="showWorkoutPlan()">View All</button>
-                        </div>
-                        <div class="card-content" id="workout-plan">
-                            <div class="workout-preview">
-                                <h4>Current Focus: <span id="current-focus">Full Body</span></h4>
-                                <div class="workout-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" style="width: 0%"></div>
-                                    </div>
-                                    <span id="progress-text">0% Complete</span>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Activity -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-running"></i> Recent Activity</h2>
                     </div>
-
-                    <!-- Diet Plan -->
-                    <div class="dashboard-card glass-card">
-                        <div class="card-header">
-                            <h2><i class="fas fa-utensils"></i> Diet Plan</h2>
-                        </div>
-                        <div class="card-content" id="diet-plan">
-                            <div class="meal-cards">
-                                <div class="meal-card">
-                                    <i class="fas fa-sun"></i>
-                                    <h4>Breakfast</h4>
-                                    <p id="breakfast-plan">Loading...</p>
+                    <div class="card-content">
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fas fa-dumbbell"></i></div>
+                                <div class="activity-details">
+                                    <span class="activity-title">Upper Body Strength</span>
+                                    <span class="activity-time">Today, 10:30 AM</span>
                                 </div>
-                                <div class="meal-card">
-                                    <i class="fas fa-cloud-sun"></i>
-                                    <h4>Lunch</h4>
-                                    <p id="lunch-plan">Loading...</p>
-                                </div>
-                                <div class="meal-card">
-                                    <i class="fas fa-moon"></i>
-                                    <h4>Dinner</h4>
-                                    <p id="dinner-plan">Loading...</p>
-                                </div>
+                                <span class="activity-duration">45 min</span>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Book a Trainer -->
-                    <div class="dashboard-card glass-card">
-                        <div class="card-header">
-                            <h2><i class="fas fa-user-tie"></i> Book a Trainer</h2>
-                        </div>
-                        <div class="card-content" id="trainers-list">
-                            <!-- Dynamic trainers loaded here -->
+                            <div class="activity-item">
+                                <div class="activity-icon"><i class="fas fa-bicycle"></i></div>
+                                <div class="activity-details">
+                                    <span class="activity-title">Cardio Session</span>
+                                    <span class="activity-time">Yesterday, 6:00 PM</span>
+                                </div>
+                                <span class="activity-duration">30 min</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </main>
 
-        <!-- Booking Modal -->
+        <!-- Modals -->
         <div class="modal" id="booking-modal">
-            <div class="modal-content glass-card">
+            <div class="modal-content">
                 <div class="modal-header">
                     <h2>Book a Class</h2>
-                    <button class="close-btn" onclick="closeModal('booking-modal')">&times;</button>
+                    <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
                 </div>
-                <form id="booking-form">
-                    <div class="form-group">
-                        <label>Select Class</label>
-                        <select id="class-select" name="class_id" required>
-                            <option value="">Choose a class...</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Select Trainer</label>
-                        <select id="trainer-select" name="trainer_id">
-                            <option value="">Any trainer</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Date</label>
-                        <input type="date" id="booking-date" name="date" required min="">
-                    </div>
-                    <div class="form-group">
-                        <label>Time Slot</label>
-                        <select id="time-select" name="time" required>
-                            <option value="">Choose time...</option>
-                            <option value="06:00:00">6:00 AM</option>
-                            <option value="07:00:00">7:00 AM</option>
-                            <option value="08:00:00">8:00 AM</option>
-                            <option value="09:00:00">9:00 AM</option>
-                            <option value="10:00:00">10:00 AM</option>
-                            <option value="11:00:00">11:00 AM</option>
-                            <option value="12:00:00">12:00 PM</option>
-                            <option value="17:00:00">5:00 PM</option>
-                            <option value="18:00:00">6:00 PM</option>
-                            <option value="19:00:00">7:00 PM</option>
-                            <option value="20:00:00">8:00 PM</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-block">Confirm Booking</button>
-                </form>
+                <div class="modal-body">
+                    <p>Booking form coming soon...</p>
+                </div>
             </div>
         </div>
 
-        <!-- Edit Profile Modal -->
-        <div class="modal" id="edit-profile-modal">
-            <div class="modal-content glass-card">
-                <div class="modal-header">
-                    <h2>Edit Profile</h2>
-                    <button class="close-btn" onclick="closeModal('edit-profile-modal')">&times;</button>
-                </div>
-                <form id="edit-profile-form">
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" id="edit-name" name="full_name" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Phone</label>
-                        <input type="tel" id="edit-phone" name="phone" placeholder="+1 (555) 123-4567">
-                    </div>
-                    <div class="form-group">
-                        <label>Fitness Goal</label>
-                        <select id="edit-goal" name="fitness_goal">
-                            <option value="general_fitness">General Fitness</option>
-                            <option value="weight_loss">Weight Loss</option>
-                            <option value="muscle_building">Muscle Building</option>
-                            <option value="athletic_training">Athletic Training</option>
-                            <option value="flexibility">Flexibility</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Membership Type</label>
-                        <select id="edit-membership" name="membership_type">
-                            <option value="basic">Basic</option>
-                            <option value="premium">Premium</option>
-                            <option value="vip">VIP</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-block">Save Changes</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Toast Container -->
         <div class="toast-container" id="toast-container"></div>
     </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>

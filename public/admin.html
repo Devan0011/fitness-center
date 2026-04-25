@@ -5,231 +5,124 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - FitZone</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body data-page="admin">
-    <div id="app" class="dark">
-        <nav class="navbar glass-nav admin-nav">
-            <div class="nav-container">
-                <a href="index.html" class="logo">
-                    <div class="logo-icon"><i class="fas fa-dumbbell"></i></div>
-                    <span>FitZone Admin</span>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar admin-sidebar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-dumbbell"></i></div>
+                <span>Admin</span>
+            </a>
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-tab="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
                 </a>
-                <div class="nav-tabs">
-                    <button class="nav-tab active" data-tab="dashboard"><i class="fas fa-chart-line"></i> Dashboard</button>
-                    <button class="nav-tab" data-tab="users"><i class="fas fa-users"></i> Users</button>
-                    <button class="nav-tab" data-tab="trainers"><i class="fas fa-user-tie"></i> Trainers</button>
-                    <button class="nav-tab" data-tab="bookings"><i class="fas fa-calendar"></i> Bookings</button>
-                    <button class="nav-tab" data-tab="plans"><i class="fas fa-tags"></i> Plans</button>
+                <a href="#" class="sidebar-link" data-tab="users">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <a href="#" class="sidebar-link" data-tab="trainers">
+                    <i class="fas fa-user-tie"></i> Trainers
+                </a>
+                <a href="#" class="sidebar-link" data-tab="bookings">
+                    <i class="fas fa-calendar"></i> Bookings
+                </a>
+                <a href="#" class="sidebar-link" data-tab="plans">
+                    <i class="fas fa-tags"></i> Plans
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="dashboard.html" class="sidebar-link">
+                    <i class="fas fa-user"></i> User View
+                </a>
+                <button id="logout-btn" class="sidebar-link">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-title">
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage your fitness center</p>
                 </div>
-                <div class="nav-actions">
-                    <a href="dashboard.html" class="btn btn-ghost"><i class="fas fa-user"></i> User View</a>
-                    <button id="logout-btn" class="btn btn-ghost"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </header>
+
+            <!-- Stats -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-content">
+                        <h3 id="total-users">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-content">
+                        <h3 id="total-bookings">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-content">
+                        <h3 id="total-revenue">$0</h3>
+                        <p>Monthly Revenue</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="stat-content">
+                        <h3 id="total-trainers">0</h3>
+                        <p>Active Trainers</p>
+                    </div>
                 </div>
             </div>
-        </nav>
 
-        <main class="admin-main">
-            <div class="container">
-                <!-- Dashboard Tab -->
-                <div class="admin-tab-content active" id="tab-dashboard">
-                    <div class="admin-header">
-                        <h1>Admin Dashboard</h1>
-                        <p>Overview of your fitness center</p>
+            <!-- Main Grid -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-users"></i> Recent Users</h2>
                     </div>
-                    <div class="admin-stats">
-                        <div class="admin-stat glass-card">
-                            <i class="fas fa-users"></i>
-                            <div>
-                                <h3 id="total-users">0</h3>
-                                <p>Total Users</p>
-                            </div>
-                        </div>
-                        <div class="admin-stat glass-card">
-                            <i class="fas fa-calendar-check"></i>
-                            <div>
-                                <h3 id="total-bookings">0</h3>
-                                <p>Total Bookings</p>
-                            </div>
-                        </div>
-                        <div class="admin-stat glass-card">
-                            <i class="fas fa-dollar-sign"></i>
-                            <div>
-                                <h3 id="total-revenue">$0</h3>
-                                <p>Monthly Revenue</p>
-                            </div>
-                        </div>
-                        <div class="admin-stat glass-card">
-                            <i class="fas fa-user-tie"></i>
-                            <div>
-                                <h3 id="total-trainers">0</h3>
-                                <p>Active Trainers</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="admin-charts">
-                        <div class="chart-card glass-card">
-                            <h3><i class="fas fa-chart-bar"></i> Membership Distribution</h3>
-                            <canvas id="membership-chart"></canvas>
-                        </div>
-                        <div class="chart-card glass-card">
-                            <h3><i class="fas fa-chart-line"></i> Bookings This Week</h3>
-                            <canvas id="bookings-chart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Users Tab -->
-                <div class="admin-tab-content" id="tab-users">
-                    <div class="admin-header">
-                        <h1>Manage Users</h1>
-                        <div class="admin-actions">
-                            <input type="search" placeholder="Search users..." class="search-input" id="user-search">
-                            <button class="btn btn-primary" onclick="showAddUserModal()"><i class="fas fa-plus"></i> Add User</button>
-                        </div>
-                    </div>
-                    <div class="table-container glass-card">
-                        <table class="admin-table" id="users-table">
+                    <div class="card-content">
+                        <table class="admin-table">
                             <thead>
                                 <tr>
                                     <th>User</th>
                                     <th>Email</th>
-                                    <th>Membership</th>
-                                    <th>Goal</th>
+                                    <th>Plan</th>
                                     <th>Joined</th>
-                                    <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody></tbody>
+                            <tbody id="users-table">
+                                <tr><td colspan="4" class="empty-cell">No users yet</td></tr>
+                            </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- Trainers Tab -->
-                <div class="admin-tab-content" id="tab-trainers">
-                    <div class="admin-header">
-                        <h1>Manage Trainers</h1>
-                        <button class="btn btn-primary" onclick="showAddTrainerModal()"><i class="fas fa-plus"></i> Add Trainer</button>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calendar"></i> Recent Bookings</h2>
                     </div>
-                    <div class="trainers-admin-grid" id="trainers-admin-grid"></div>
-                </div>
-
-                <!-- Bookings Tab -->
-                <div class="admin-tab-content" id="tab-bookings">
-                    <div class="admin-header">
-                        <h1>Manage Bookings</h1>
-                        <div class="admin-filters">
-                            <select id="booking-status-filter">
-                                <option value="">All Status</option>
-                                <option value="confirmed">Confirmed</option>
-                                <option value="cancelled">Cancelled</option>
-                                <option value="completed">Completed</option>
-                            </select>
+                    <div class="card-content">
+                        <div class="booking-list" id="bookings-list">
+                            <p class="empty-text">No bookings yet</p>
                         </div>
                     </div>
-                    <div class="table-container glass-card">
-                        <table class="admin-table" id="bookings-table">
-                            <thead>
-                                <tr>
-                                    <th>User</th>
-                                    <th>Class</th>
-                                    <th>Trainer</th>
-                                    <th>Date & Time</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Plans Tab -->
-                <div class="admin-tab-content" id="tab-plans">
-                    <div class="admin-header">
-                        <h1>Manage Plans</h1>
-                        <button class="btn btn-primary" onclick="showAddPlanModal()"><i class="fas fa-plus"></i> Add Plan</button>
-                    </div>
-                    <div class="plans-admin-grid" id="plans-admin-grid"></div>
                 </div>
             </div>
         </main>
 
-        <!-- Add Trainer Modal -->
-        <div class="modal" id="trainer-modal">
-            <div class="modal-content glass-card">
-                <div class="modal-header">
-                    <h2 id="trainer-modal-title">Add Trainer</h2>
-                    <button class="close-btn" onclick="closeModal('trainer-modal')">&times;</button>
-                </div>
-                <form id="trainer-form">
-                    <input type="hidden" id="trainer-id">
-                    <div class="form-group">
-                        <label>Name</label>
-                        <input type="text" id="trainer-name" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Specialty</label>
-                        <input type="text" id="trainer-specialty" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Experience (years)</label>
-                        <input type="number" id="trainer-experience" min="0" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Bio</label>
-                        <textarea id="trainer-bio" rows="3"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>Image URL</label>
-                        <input type="url" id="trainer-image">
-                    </div>
-                    <div class="form-group">
-                        <label>Certifications (comma-separated)</label>
-                        <input type="text" id="trainer-certifications" placeholder="NASM, CSCS, etc.">
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-block">Save Trainer</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Add Plan Modal -->
-        <div class="modal" id="plan-modal">
-            <div class="modal-content glass-card">
-                <div class="modal-header">
-                    <h2 id="plan-modal-title">Add Plan</h2>
-                    <button class="close-btn" onclick="closeModal('plan-modal')">&times;</button>
-                </div>
-                <form id="plan-form">
-                    <input type="hidden" id="plan-id">
-                    <div class="form-group">
-                        <label>Plan Name</label>
-                        <input type="text" id="plan-name" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Price ($/month)</label>
-                        <input type="number" id="plan-price" step="0.01" min="0" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Duration (days)</label>
-                        <input type="number" id="plan-duration" value="30" min="1">
-                    </div>
-                    <div class="form-group">
-                        <label>Color</label>
-                        <input type="color" id="plan-color" value="#6366f1">
-                    </div>
-                    <div class="form-group">
-                        <label>Features (one per line)</label>
-                        <textarea id="plan-features" rows="4" placeholder="Feature 1&#10;Feature 2&#10;Feature 3"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-block">Save Plan</button>
-                </form>
-            </div>
-        </div>
-
         <div class="toast-container" id="toast-container"></div>
     </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
