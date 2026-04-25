@@ -28,312 +28,285 @@ function createSceneBase({ canvas, clearColor = 0x050816, alpha = true }) {
 }
 
 function addLights(THREE, scene, variant = 'hero') {
-    const ambient = new THREE.AmbientLight(0x88aaff, variant === 'auth' ? 0.7 : 0.9);
+    const ambient = new THREE.AmbientLight(0x88aaff, 0.8);
     scene.add(ambient);
 
-    const key = new THREE.DirectionalLight(0xffffff, 2.2);
+    const key = new THREE.DirectionalLight(0xffffff, 2.0);
     key.position.set(3, 5, 4);
     scene.add(key);
 
-    const fill = new THREE.PointLight(variant === 'cta' ? 0x22c55e : 0x6366f1, 8, 20);
+    const fill = new THREE.PointLight(0xff6b35, 6, 18);
     fill.position.set(-3, -1, 4);
     scene.add(fill);
 
-    const rim = new THREE.PointLight(0xff9f43, 6, 18);
+    const rim = new THREE.PointLight(0x00d4ff, 5, 16);
     rim.position.set(2, 2, -3);
     scene.add(rim);
 }
 
-function createKettlebell(THREE, color = 0x6366f1) {
+function createPowerAtom(THREE, primaryColor = 0xff6b35, secondaryColor = 0x00d4ff) {
     const group = new THREE.Group();
 
-    const handleMaterial = new THREE.MeshStandardMaterial({
-        color: 0x374151,
-        metalness: 0.9,
-        roughness: 0.25
-    });
-
-    const bodyMaterial = new THREE.MeshStandardMaterial({
-        color: color,
-        metalness: 0.7,
-        roughness: 0.35
-    });
-
-    const handleCurve = new THREE.QuadraticBezierCurve3(
-        new THREE.Vector3(-0.45, 0, 0),
-        new THREE.Vector3(-0.45, 0.55, 0),
-        new THREE.Vector3(0, 0.7, 0),
-        new THREE.Vector3(0.45, 0.55, 0),
-        new THREE.Vector3(0.45, 0, 0)
-    );
-
-    const handlePath = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-0.45, 0.5, 0),
-        new THREE.Vector3(-0.45, 0.85, 0),
-        new THREE.Vector3(0, 1.0, 0),
-        new THREE.Vector3(0.45, 0.85, 0),
-        new THREE.Vector3(0.45, 0.5, 0)
-    ]);
-
-    const handleGeometry = new THREE.TubeGeometry(handlePath, 32, 0.08, 16, false);
-    const handle = new THREE.Mesh(handleGeometry, handleMaterial);
-    group.add(handle);
-
-    const body = new THREE.Mesh(
-        new THREE.SphereGeometry(0.65, 48, 48),
-        bodyMaterial
-    );
-    body.position.y = -0.15;
-    body.scale.y = 0.85;
-    group.add(body);
-
-    const bodyOutline = new THREE.Mesh(
-        new THREE.TorusGeometry(0.58, 0.025, 16, 64),
-        new THREE.MeshStandardMaterial({
-            color: 0x1f2937,
-            metalness: 0.8,
-            roughness: 0.3
-        })
-    );
-    bodyOutline.rotation.x = Math.PI / 2;
-    bodyOutline.position.y = -0.18;
-    group.add(bodyOutline);
-
-    return { group, body, handle };
-}
-
-function createBarbell(THREE, color = 0xc7d2fe) {
-    const group = new THREE.Group();
-    const bodyMaterial = new THREE.MeshStandardMaterial({
-        color,
-        metalness: 0.9,
-        roughness: 0.25
-    });
-    const plateMaterial = new THREE.MeshStandardMaterial({
-        color: 0x111827,
-        metalness: 0.8,
+    const nucleusMaterial = new THREE.MeshStandardMaterial({
+        color: primaryColor,
+        emissive: primaryColor,
+        emissiveIntensity: 0.5,
+        metalness: 0.4,
         roughness: 0.3
     });
 
-    const bar = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.09, 0.09, 2.8, 32),
-        bodyMaterial
+    const nucleus = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.35, 1),
+        nucleusMaterial
     );
-    bar.rotation.z = Math.PI / 2;
-    group.add(bar);
+    group.add(nucleus);
 
-    const grip = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.16, 0.16, 0.75, 24),
-        new THREE.MeshStandardMaterial({
-            color: 0xf8fafc,
-            metalness: 0.2,
-            roughness: 0.6
-        })
-    );
-    grip.rotation.z = Math.PI / 2;
-    group.add(grip);
+    const orbitMaterial = new THREE.MeshStandardMaterial({
+        color: secondaryColor,
+        emissive: secondaryColor,
+        emissiveIntensity: 0.3,
+        transparent: true,
+        opacity: 0.7
+    });
 
-    const plateSet = [
-        { x: -1.55, radius: 0.48 },
-        { x: -1.18, radius: 0.36 },
-        { x: 1.55, radius: 0.48 },
-        { x: 1.18, radius: 0.36 }
+    const orbits = [
+        { rotX: 0, rotY: 0, radius: 0.85 },
+        { rotX: Math.PI / 3, rotY: Math.PI / 4, radius: 0.95 },
+        { rotX: -Math.PI / 4, rotY: Math.PI / 2, radius: 1.1 }
     ];
 
-    plateSet.forEach(({ x, radius }) => {
-        const plate = new THREE.Mesh(
-            new THREE.CylinderGeometry(radius, radius, 0.28, 30),
-            plateMaterial
+    orbits.forEach((orbit, i) => {
+        const orbi = new THREE.Mesh(
+            new THREE.TorusGeometry(orbit.radius, 0.012, 12, 64),
+            orbitMaterial.clone()
         );
-        plate.rotation.z = Math.PI / 2;
-        plate.position.x = x;
-        group.add(plate);
+        orbi.rotation.x = orbit.rotX;
+        orbi.rotation.y = orbit.rotY;
+        orbi.userData.speed = 0.4 + i * 0.2;
+        group.add(orbi);
     });
 
+    const electronMaterial = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0xffffff,
+        emissiveIntensity: 0.8,
+        metalness: 0.2,
+        roughness: 0.2
+    });
+
+    const electronPositions = [
+        { angle: 0, radius: 0.85 },
+        { angle: Math.PI * 0.66, radius: 0.95 },
+        { angle: Math.PI * 1.33, radius: 1.1 }
+    ];
+
+    electronPositions.forEach((pos, i) => {
+        const electron = new THREE.Mesh(
+            new THREE.SphereGeometry(0.06, 16, 16),
+            electronMaterial
+        );
+        electron.userData.angle = pos.angle;
+        electron.userData.radius = pos.radius;
+        electron.userData.orbitIndex = i;
+        group.add(electron);
+    });
+
+    group.userData.nucleus = nucleus;
     return group;
 }
 
-function createDumbbell(THREE, color = 0x14b8a6) {
+function createMuscleFiber(THREE) {
     const group = new THREE.Group();
 
-    const handleMaterial = new THREE.MeshStandardMaterial({
-        color: 0x9ca3af,
-        metalness: 0.85,
-        roughness: 0.3
-    });
-
-    const weightMaterial = new THREE.MeshStandardMaterial({
-        color: 0x1f2937,
-        metalness: 0.75,
-        roughness: 0.35
-    });
-
-    const handle = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.06, 0.06, 1.4, 24),
-        handleMaterial
-    );
-    handle.rotation.z = Math.PI / 2;
-    group.add(handle);
-
-    const gripMaterial = new THREE.MeshStandardMaterial({
-        color: color,
-        metalness: 0.4,
-        roughness: 0.5
-    });
-
-    const grip = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.1, 0.1, 0.5, 20),
-        gripMaterial
-    );
-    grip.rotation.z = Math.PI / 2;
-    group.add(grip);
-
-    const plateGeometry = new THREE.CylinderGeometry(0.22, 0.22, 0.12, 24);
-    const weightPositions = [-0.82, -0.62, 0.62, 0.82];
-
-    weightPositions.forEach(x => {
-        const plate = new THREE.Mesh(plateGeometry, weightMaterial);
-        plate.rotation.z = Math.PI / 2;
-        plate.position.x = x;
-        group.add(plate);
-    });
-
-    return group;
-}
-
-function createHeartRate(THREE) {
-    const group = new THREE.Group();
-    const material = new THREE.MeshStandardMaterial({
-        color: 0xef4444,
-        emissive: 0xdc2626,
-        emissiveIntensity: 0.4,
+    const bundleMaterial = new THREE.MeshStandardMaterial({
+        color: 0xdc2626,
+        emissive: 0x991b1b,
+        emissiveIntensity: 0.3,
         metalness: 0.3,
-        roughness: 0.5
+        roughness: 0.6
     });
 
-    for (let i = 0; i < 7; i++) {
-        const size = 0.08 + Math.random() * 0.06;
-        const heart = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(size, 0),
-            material
+    const strandCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-1.2, 0, 0),
+        new THREE.Vector3(-0.4, 0.15, 0.08),
+        new THREE.Vector3(0.4, -0.1, -0.05),
+        new THREE.Vector3(1.2, 0.05, 0)
+    ]);
+
+    const strand = new THREE.Mesh(
+        new THREE.TubeGeometry(strandCurve, 32, 0.08, 12, false),
+        bundleMaterial
+    );
+    group.add(strand);
+
+    const segmentMaterial = new THREE.MeshStandardMaterial({
+        color: 0xf87171,
+        emissive: 0xef4444,
+        emissiveIntensity: 0.4,
+        metalness: 0.4,
+        roughness: 0.4
+    });
+
+    for (let i = 0; i < 5; i++) {
+        const t = (i + 0.5) / 5;
+        const point = strandCurve.getPoint(t);
+        const segment = new THREE.Mesh(
+            new THREE.SphereGeometry(0.12, 16, 16),
+            segmentMaterial
         );
-        heart.position.set(
-            (Math.random() - 0.5) * 2,
-            (Math.random() - 0.5) * 2,
-            (Math.random() - 0.5) * 1.5
-        );
-        heart.userData.base = heart.position.clone();
-        heart.userData.speed = 0.8 + Math.random() * 0.6;
-        heart.userData.offset = Math.random() * Math.PI * 2;
-        group.add(heart);
+        segment.position.copy(point);
+        segment.userData.baseY = point.y;
+        group.add(segment);
     }
 
     return group;
 }
 
-function createEnergyRings(THREE, color = 0x22d3ee) {
+function createEnergyField(THREE, color = 0x00d4ff) {
     const group = new THREE.Group();
 
-    for (let i = 0; i < 4; i++) {
+    const fieldMaterial = new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: 0.5,
+        transparent: true,
+        opacity: 0.6
+    });
+
+    for (let i = 0; i < 8; i++) {
         const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(0.5 + i * 0.18, 0.015, 12, 48),
-            new THREE.MeshStandardMaterial({
-                color,
-                emissive: 0x0891b2,
-                emissiveIntensity: 0.35,
-                transparent: true,
-                opacity: 0.5 - i * 0.08
-            })
+            new THREE.TorusGeometry(0.4 + i * 0.18, 0.015, 10, 48),
+            fieldMaterial.clone()
         );
-        ring.rotation.x = Math.PI / 2 + Math.random() * 0.3;
+        ring.rotation.x = Math.PI / 2 + Math.random() * 0.4;
         ring.rotation.y = Math.random() * Math.PI;
-        ring.userData.speed = 0.3 + i * 0.15;
-        ring.userData.tilt = Math.random() * 0.5;
+        ring.userData.baseRotX = ring.rotation.x;
+        ring.userData.baseRotY = ring.rotation.y;
+        ring.userData.speed = 0.3 + i * 0.12;
+        ring.userData.phase = Math.random() * Math.PI * 2;
         group.add(ring);
     }
 
     return group;
 }
 
-function createDNAHelix(THREE) {
+function createDNAStrand(THREE, color1 = 0x8b5cf6, color2 = 0x06b6d4) {
     const group = new THREE.Group();
-    const material = new THREE.MeshStandardMaterial({
-        color: 0xa855f7,
-        emissive: 0x7c3aed,
-        emissiveIntensity: 0.35,
-        metalness: 0.4,
-        roughness: 0.45
-    });
+    const segments = 16;
+    const height = 2.4;
+    const radius = 0.3;
+    const turns = 2.5;
 
     const points1 = [];
     const points2 = [];
-    const segments = 24;
-    const radius = 0.35;
-    const height = 2.2;
-    const turns = 2;
 
     for (let i = 0; i <= segments; i++) {
         const t = i / segments;
         const y = t * height - height / 2;
         const angle = t * turns * Math.PI * 2;
-        const x = Math.cos(angle) * radius;
-        const z = Math.sin(angle) * radius;
-        points1.push(new THREE.Vector3(x, y, z));
-        points2.push(new THREE.Vector3(-x, y, -z));
+        points1.push(new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius));
+        points2.push(new THREE.Vector3(-Math.cos(angle) * radius, y, -Math.sin(angle) * radius));
     }
 
     const curve1 = new THREE.CatmullRomCurve3(points1);
     const curve2 = new THREE.CatmullRomCurve3(points2);
 
+    const material1 = new THREE.MeshStandardMaterial({
+        color: color1,
+        emissive: color1,
+        emissiveIntensity: 0.3,
+        metalness: 0.4,
+        roughness: 0.4
+    });
+
     const strand1 = new THREE.Mesh(
-        new THREE.TubeGeometry(curve1, 48, 0.03, 8, false),
-        material
+        new THREE.TubeGeometry(curve1, 48, 0.025, 8, false),
+        material1
     );
+
+    const material2 = new THREE.MeshStandardMaterial({
+        color: color2,
+        emissive: color2,
+        emissiveIntensity: 0.3,
+        metalness: 0.4,
+        roughness: 0.4
+    });
+
     const strand2 = new THREE.Mesh(
-        new THREE.TubeGeometry(curve2, 48, 0.03, 8, false),
-        material
+        new THREE.TubeGeometry(curve2, 48, 0.025, 8, false),
+        material2
     );
+
     group.add(strand1, strand2);
 
     const baseMaterial = new THREE.MeshStandardMaterial({
-        color: 0x22d3ee,
-        emissive: 0x0891b2,
-        emissiveIntensity: 0.4,
+        color: 0xffffff,
+        emissive: 0xfafafa,
+        emissiveIntensity: 0.5,
         metalness: 0.3,
-        roughness: 0.5
+        roughness: 0.3
     });
 
     for (let i = 0; i <= segments; i += 2) {
         const t = i / segments;
         const y = t * height - height / 2;
         const angle = t * turns * Math.PI * 2;
+        
         const base = new THREE.Mesh(
             new THREE.SphereGeometry(0.04, 12, 12),
             baseMaterial
         );
-        base.position.set(
-            Math.cos(angle) * radius * 0.5,
-            y,
-            Math.sin(angle) * radius * 0.5
-        );
+        base.position.set(Math.cos(angle) * radius * 0.5, y, Math.sin(angle) * radius * 0.5);
         group.add(base);
     }
 
     return group;
 }
 
+function createAbstractSphere(THREE, color = 0x8b5cf6) {
+    const group = new THREE.Group();
+
+    const coreMaterial = new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: 0.4,
+        metalness: 0.5,
+        roughness: 0.3
+    });
+
+    const core = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.25, 2),
+        coreMaterial
+    );
+    group.add(core);
+
+    const shellMaterial = new THREE.MeshStandardMaterial({
+        color: 0x6366f1,
+        emissive: 0x4338ca,
+        emissiveIntensity: 0.3,
+        transparent: true,
+        opacity: 0.4,
+        wireframe: true
+    });
+
+    const shell = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.45, 1),
+        shellMaterial
+    );
+    group.add(shell);
+
+    return { group, core, shell };
+}
+
 function attachResize(renderer, camera, canvas) {
     const resize = () => {
         const width = canvas.clientWidth || canvas.parentElement?.clientWidth || canvas.width;
         const height = canvas.clientHeight || canvas.parentElement?.clientHeight || canvas.height;
-        if (!width || !height) {
-            return;
-        }
+        if (!width || !height) return;
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
     };
-
     resize();
     window.addEventListener('resize', resize);
     return () => window.removeEventListener('resize', resize);
@@ -344,31 +317,28 @@ export function createHeroScene(canvas) {
 
     const { THREE, scene, camera, renderer } = createSceneBase({
         canvas,
-        clearColor: 0x050816,
+        clearColor: 0x030712,
         alpha: true
     });
     addLights(THREE, scene, 'hero');
 
-    const fog = new THREE.FogExp2(0x050816, 0.08);
+    const fog = new THREE.FogExp2(0x030712, 0.06);
     scene.fog = fog;
 
-    const mainObject = createKettlebell(THREE, 0x6366f1);
-    scene.add(mainObject.group);
+    const atom = createPowerAtom(THREE, 0xff6b35, 0x00d4ff);
+    scene.add(atom);
 
-    const barbell = createBarbell(THREE);
-    barbell.position.set(-2.2, -0.5, -1.5);
-    barbell.rotation.set(0.3, 0.5, 0.2);
-    barbell.scale.setScalar(0.65);
-    scene.add(barbell);
+    const muscleFiber = createMuscleFiber(THREE);
+    muscleFiber.position.set(1.8, -0.3, -1.2);
+    muscleFiber.rotation.set(0.2, 0.4, 0.1);
+    muscleFiber.scale.setScalar(0.7);
+    scene.add(muscleFiber);
 
-    const heartGroup = createHeartRate(THREE);
-    scene.add(heartGroup);
+    const energyField = createEnergyField(THREE);
+    energyField.position.set(-1.5, 0.2, -0.8);
+    scene.add(energyField);
 
-    const ringGroup = createEnergyRings(THREE);
-    scene.add(ringGroup);
-
-    camera.position.set(0, 0.2, 4.5);
-    mainObject.group.scale.setScalar(1.1);
+    camera.position.set(0, 0.15, 4.2);
 
     let mouseX = 0;
     let mouseY = 0;
@@ -385,9 +355,9 @@ export function createHeroScene(canvas) {
     const removeResize = attachResize(renderer, camera, canvas);
 
     if (window.gsap) {
-        window.gsap.fromTo(mainObject.group.scale, { x: 0.15, y: 0.15, z: 0.15 }, {
-            x: 1.1, y: 1.1, z: 1.1,
-            duration: 1.6,
+        window.gsap.fromTo(atom.scale, { x: 0.1, y: 0.1, z: 0.1 }, {
+            x: 1, y: 1, z: 1,
+            duration: 1.8,
             ease: 'power3.out'
         });
     }
@@ -396,33 +366,43 @@ export function createHeroScene(canvas) {
 
     const render = (time) => {
         const elapsed = (time - start) * 0.001;
-        const sway = Math.sin(elapsed * 0.9) * 0.2;
 
-        mainObject.group.rotation.y = elapsed * 0.6 + mouseX * 0.25;
-        mainObject.group.rotation.x = 0.12 + mouseY * 0.12;
-        mainObject.group.position.y = Math.sin(elapsed * 1.2) * 0.15;
-        mainObject.body.material.emissiveIntensity = 0.35 + Math.sin(elapsed * 2) * 0.15;
+        atom.rotation.y = elapsed * 0.5 + mouseX * 0.2;
+        atom.rotation.x = 0.1 + mouseY * 0.1;
+        atom.position.y = Math.sin(elapsed * 1.2) * 0.1;
 
-        barbell.rotation.z = elapsed * 0.4;
+        if (atom.userData.nucleus) {
+            atom.userData.nucleus.rotation.x = elapsed * 1.5;
+            atom.userData.nucleus.rotation.y = elapsed * 1.2;
+        }
 
-        heartGroup.children.forEach((heart, i) => {
-            const base = heart.userData.base;
-            const speed = heart.userData.speed;
-            const offset = heart.userData.offset;
-            heart.position.x = base.x + Math.sin(elapsed * speed + offset) * 0.15;
-            heart.position.y = base.y + Math.cos(elapsed * speed * 0.8 + offset) * 0.15;
-            heart.rotation.x = elapsed * speed;
-            heart.rotation.y = elapsed * speed * 0.7;
+        atom.children.forEach((child, i) => {
+            if (child.geometry?.type === 'TorusGeometry') {
+                child.rotation.z = elapsed * child.userData.speed;
+            }
+            if (child.geometry?.type === 'SphereGeometry') {
+                const idx = child.userData.orbitIndex;
+                const angle = elapsed * (0.6 + idx * 0.15) + child.userData.angle;
+                const r = child.userData.radius;
+                child.position.x = Math.cos(angle) * r;
+                child.position.z = Math.sin(angle) * r;
+            }
         });
 
-        ringGroup.children.forEach((ring, i) => {
+        muscleFiber.children.forEach((child, i) => {
+            if (child.userData.baseY !== undefined) {
+                child.position.y = child.userData.baseY + Math.sin(elapsed * 2 + i * 0.8) * 0.08;
+            }
+        });
+
+        energyField.children.forEach((ring, i) => {
             ring.rotation.z = elapsed * ring.userData.speed;
-            ring.rotation.x += Math.sin(elapsed + i) * 0.002;
+            ring.rotation.x = ring.userData.baseRotX + Math.sin(elapsed + ring.userData.phase) * 0.15;
         });
 
-        camera.position.x += (mouseX * 0.2 - camera.position.x) * 0.04;
-        camera.position.y += (-mouseY * 0.15 - camera.position.y + 0.2) * 0.04;
-        camera.lookAt(0, sway * 0.12, 0);
+        camera.position.x += (mouseX * 0.15 - camera.position.x) * 0.04;
+        camera.position.y += (-mouseY * 0.1 - camera.position.y + 0.15) * 0.04;
+        camera.lookAt(0, 0, 0);
 
         renderer.render(scene, camera);
         rafId = requestAnimationFrame(render);
@@ -446,35 +426,34 @@ export function createHero3DScene(canvas) {
 
     const { THREE, scene, camera, renderer } = createSceneBase({
         canvas,
-        clearColor: 0x000000,
+        clearColor: 0x030712,
         alpha: true
     });
 
-    scene.add(new THREE.AmbientLight(0x6366f1, 0.8));
+    scene.add(new THREE.AmbientLight(0x8b5cf6, 0.7));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
     keyLight.position.set(3, 4, 5);
     scene.add(keyLight);
 
-    const fillLight = new THREE.PointLight(0x22c55e, 5, 15);
-    fillLight.position.set(-3, -1, 3);
-    scene.add(fillLight);
+    const accentLight = new THREE.PointLight(0x00d4ff, 5, 14);
+    accentLight.position.set(-3, 0, 3);
+    scene.add(accentLight);
 
-    const mainObject = createKettlebell(THREE, 0x22d3ee);
-    scene.add(mainObject.group);
+    const mainAtom = createPowerAtom(THREE, 0x8b5cf6, 0x00d4ff);
+    scene.add(mainAtom);
 
-    const dumbbell = createDumbbell(THREE);
-    dumbbell.position.set(-1.8, 0.2, -1.2);
-    dumbbell.rotation.set(0.4, 0.3, 0.5);
-    dumbbell.scale.setScalar(0.75);
-    scene.add(dumbbell);
+    const dna = createDNAStrand(THREE);
+    dna.position.set(1.5, -0.2, -1.0);
+    dna.scale.setScalar(0.65);
+    scene.add(dna);
 
-    const dnaGroup = createDNAHelix(THREE);
-    dnaGroup.position.set(1.5, -0.3, -1.0);
-    dnaGroup.scale.setScalar(0.6);
-    scene.add(dnaGroup);
+    const abstract = createAbstractSphere(THREE, 0x06b6d4);
+    abstract.group.position.set(-1.6, 0.3, -0.9);
+    abstract.group.scale.setScalar(0.85);
+    scene.add(abstract.group);
 
-    camera.position.set(0, 0.1, 4.2);
-    mainObject.group.scale.setScalar(1.15);
+    camera.position.set(0, 0.1, 4.0);
+    mainAtom.scale.setScalar(1.1);
 
     let mouseX = 0;
     let mouseY = 0;
@@ -491,9 +470,9 @@ export function createHero3DScene(canvas) {
     const removeResize = attachResize(renderer, camera, canvas);
 
     if (window.gsap) {
-        window.gsap.fromTo(mainObject.group.scale, { x: 0.1, y: 0.1, z: 0.1 }, {
-            x: 1.15, y: 1.15, z: 1.15,
-            duration: 1.8,
+        window.gsap.fromTo(mainAtom.scale, { x: 0.1, y: 0.1, z: 0.1 }, {
+            x: 1.1, y: 1.1, z: 1.1,
+            duration: 2,
             ease: 'power3.out'
         });
     }
@@ -503,18 +482,37 @@ export function createHero3DScene(canvas) {
     const render = (time) => {
         const elapsed = (time - start) * 0.001;
 
-        mainObject.group.rotation.y = elapsed * 0.55 + mouseX * 0.22;
-        mainObject.group.rotation.x = 0.1 + mouseY * 0.1;
-        mainObject.group.position.y = Math.sin(elapsed * 1.1) * 0.18;
-        mainObject.body.material.emissiveIntensity = 0.4 + Math.sin(elapsed * 2.5) * 0.12;
+        mainAtom.rotation.y = elapsed * 0.45 + mouseX * 0.18;
+        mainAtom.rotation.x = 0.08 + mouseY * 0.08;
+        mainAtom.position.y = Math.sin(elapsed * 1.0) * 0.12;
 
-        dumbbell.rotation.x = elapsed * 0.35;
-        dumbbell.rotation.z = elapsed * 0.25;
+        if (mainAtom.userData.nucleus) {
+            mainAtom.userData.nucleus.rotation.x = elapsed * 1.3;
+            mainAtom.userData.nucleus.rotation.y = elapsed * 1.0;
+        }
 
-        dnaGroup.rotation.y = elapsed * 0.4;
+        mainAtom.children.forEach((child, i) => {
+            if (child.geometry?.type === 'TorusGeometry') {
+                child.rotation.z = elapsed * child.userData.speed;
+            }
+            if (child.geometry?.type === 'SphereGeometry') {
+                const idx = child.userData.orbitIndex;
+                const angle = elapsed * (0.5 + idx * 0.12) + child.userData.angle;
+                const r = child.userData.radius;
+                child.position.x = Math.cos(angle) * r;
+                child.position.z = Math.sin(angle) * r;
+            }
+        });
 
-        camera.position.x += (mouseX * 0.18 - camera.position.x) * 0.05;
-        camera.position.y += (-mouseY * 0.12 - camera.position.y + 0.1) * 0.05;
+        dna.rotation.y = elapsed * 0.35;
+
+        abstract.core.rotation.x = elapsed * 0.8;
+        abstract.core.rotation.y = elapsed * 0.6;
+        abstract.shell.rotation.x = elapsed * 0.4;
+        abstract.shell.rotation.y = elapsed * 0.3;
+
+        camera.position.x += (mouseX * 0.12 - camera.position.x) * 0.05;
+        camera.position.y += (-mouseY * 0.08 - camera.position.y + 0.1) * 0.05;
         camera.lookAt(0, 0, 0);
 
         renderer.render(scene, camera);
@@ -539,22 +537,22 @@ export function createAuthScene(canvas) {
 
     const { THREE, scene, camera, renderer } = createSceneBase({
         canvas,
-        clearColor: 0x050816,
+        clearColor: 0x030712,
         alpha: true
     });
     addLights(THREE, scene, 'auth');
 
-    const fog = new THREE.FogExp2(0x050816, 0.085);
+    const fog = new THREE.FogExp2(0x030712, 0.065);
     scene.fog = fog;
 
-    const dumbbell = createDumbbell(THREE, 0x60a5fa);
-    scene.add(dumbbell);
+    const atom = createPowerAtom(THREE, 0xa855f7, 0x22d3d8);
+    scene.add(atom);
 
-    const ringGroup = createEnergyRings(THREE, 0x60a5fa);
-    scene.add(ringGroup);
+    const ringField = createEnergyField(THREE, 0xa855f7);
+    scene.add(ringField);
 
-    camera.position.set(0, 0.15, 5.2);
-    dumbbell.scale.setScalar(0.85);
+    camera.position.set(0, 0.15, 5.0);
+    atom.scale.setScalar(0.8);
 
     let mouseX = 0;
     let mouseY = 0;
@@ -571,9 +569,9 @@ export function createAuthScene(canvas) {
     const removeResize = attachResize(renderer, camera, canvas);
 
     if (window.gsap) {
-        window.gsap.fromTo(dumbbell.scale, { x: 0.1, y: 0.1, z: 0.1 }, {
-            x: 0.85, y: 0.85, z: 0.85,
-            duration: 1.4,
+        window.gsap.fromTo(atom.scale, { x: 0.1, y: 0.1, z: 0.1 }, {
+            x: 0.8, y: 0.8, z: 0.8,
+            duration: 1.5,
             ease: 'power3.out'
         });
     }
@@ -583,16 +581,33 @@ export function createAuthScene(canvas) {
     const render = (time) => {
         const elapsed = (time - start) * 0.001;
 
-        dumbbell.rotation.y = elapsed * 0.7 + mouseX * 0.28;
-        dumbbell.rotation.x = 0.12 + mouseY * 0.12;
-        dumbbell.position.y = Math.sin(elapsed * 1.0) * 0.15;
+        atom.rotation.y = elapsed * 0.6 + mouseX * 0.25;
+        atom.rotation.x = 0.1 + mouseY * 0.1;
+        atom.position.y = Math.sin(elapsed * 1.1) * 0.12;
 
-        ringGroup.children.forEach((ring, i) => {
+        if (atom.userData.nucleus) {
+            atom.userData.nucleus.rotation.x = elapsed * 1.4;
+        }
+
+        atom.children.forEach((child, i) => {
+            if (child.geometry?.type === 'TorusGeometry') {
+                child.rotation.z = elapsed * child.userData.speed;
+            }
+            if (child.geometry?.type === 'SphereGeometry') {
+                const idx = child.userData.orbitIndex;
+                const angle = elapsed * (0.55 + idx * 0.14) + child.userData.angle;
+                const r = child.userData.radius;
+                child.position.x = Math.cos(angle) * r;
+                child.position.z = Math.sin(angle) * r;
+            }
+        });
+
+        ringField.children.forEach((ring, i) => {
             ring.rotation.z = elapsed * ring.userData.speed;
         });
 
-        camera.position.x += (mouseX * 0.15 - camera.position.x) * 0.04;
-        camera.position.y += (-mouseY * 0.1 - camera.position.y + 0.15) * 0.04;
+        camera.position.x += (mouseX * 0.12 - camera.position.x) * 0.04;
+        camera.position.y += (-mouseY * 0.08 - camera.position.y + 0.15) * 0.04;
         camera.lookAt(0, 0, 0);
 
         renderer.render(scene, camera);
@@ -617,25 +632,27 @@ export function createCtaScene(canvas) {
 
     const { THREE, scene, camera, renderer } = createSceneBase({
         canvas,
-        clearColor: 0x050816,
+        clearColor: 0x030712,
         alpha: true
     });
     addLights(THREE, scene, 'cta');
 
-    const fog = new THREE.FogExp2(0x06111f, 0.075);
+    const fog = new THREE.FogExp2(0x030712, 0.055);
     scene.fog = fog;
 
-    const heartGroup = createHeartRate(THREE);
-    scene.add(heartGroup);
+    const atom = createPowerAtom(THREE, 0x22c55e, 0x22d3d8);
+    scene.add(atom);
 
-    const barbell = createBarbell(THREE, 0x9ca3af);
-    barbell.scale.setScalar(0.95);
-    scene.add(barbell);
+    const dna = createDNAStrand(THREE, 0x22c55e, 0x0ea5e9);
+    dna.position.set(0, 0, -1.5);
+    dna.scale.setScalar(0.9);
+    scene.add(dna);
 
-    const ringGroup = createEnergyRings(THREE, 0x22d3ee);
-    scene.add(ringGroup);
+    const ringField = createEnergyField(THREE, 0x22c55e);
+    ringField.position.set(-1.2, 0, -0.5);
+    scene.add(ringField);
 
-    camera.position.set(0, 0.15, 5.8);
+    camera.position.set(0, 0.15, 5.2);
 
     let mouseX = 0;
     let mouseY = 0;
@@ -652,9 +669,9 @@ export function createCtaScene(canvas) {
     const removeResize = attachResize(renderer, camera, canvas);
 
     if (window.gsap) {
-        window.gsap.fromTo(barbell.scale, { x: 0.1, y: 0.1, z: 0.1 }, {
-            x: 0.95, y: 0.95, z: 0.95,
-            duration: 1.5,
+        window.gsap.fromTo(atom.scale, { x: 0.1, y: 0.1, z: 0.1 }, {
+            x: 1, y: 1, z: 1,
+            duration: 1.6,
             ease: 'power3.out'
         });
     }
@@ -664,26 +681,35 @@ export function createCtaScene(canvas) {
     const render = (time) => {
         const elapsed = (time - start) * 0.001;
 
-        heartGroup.children.forEach((heart, i) => {
-            const base = heart.userData.base;
-            const speed = heart.userData.speed;
-            const offset = heart.userData.offset;
-            heart.position.x = base.x + Math.sin(elapsed * speed + offset) * 0.12;
-            heart.position.y = base.y + Math.cos(elapsed * speed * 0.7 + offset) * 0.12;
-            heart.rotation.x = elapsed * speed;
-            heart.rotation.y = elapsed * speed * 0.6;
+        atom.rotation.y = elapsed * 0.5 + mouseX * 0.2;
+        atom.rotation.x = 0.1 + mouseY * 0.1;
+        atom.position.y = Math.sin(elapsed * 1.0) * 0.1;
+
+        if (atom.userData.nucleus) {
+            atom.userData.nucleus.rotation.x = elapsed * 1.2;
+        }
+
+        atom.children.forEach((child, i) => {
+            if (child.geometry?.type === 'TorusGeometry') {
+                child.rotation.z = elapsed * child.userData.speed;
+            }
+            if (child.geometry?.type === 'SphereGeometry') {
+                const idx = child.userData.orbitIndex;
+                const angle = elapsed * (0.5 + idx * 0.13) + child.userData.angle;
+                const r = child.userData.radius;
+                child.position.x = Math.cos(angle) * r;
+                child.position.z = Math.sin(angle) * r;
+            }
         });
 
-        barbell.rotation.y = elapsed * 0.5 + mouseX * 0.2;
-        barbell.position.y = Math.sin(elapsed * 0.9) * 0.12;
+        dna.rotation.y = elapsed * 0.3;
 
-        ringGroup.children.forEach((ring, i) => {
+        ringField.children.forEach((ring, i) => {
             ring.rotation.z = elapsed * ring.userData.speed;
-            ring.rotation.y += Math.sin(elapsed * 0.5 + i) * 0.003;
         });
 
-        camera.position.x += (mouseX * 0.12 - camera.position.x) * 0.04;
-        camera.position.y += (-mouseY * 0.08 - camera.position.y + 0.15) * 0.04;
+        camera.position.x += (mouseX * 0.1 - camera.position.x) * 0.04;
+        camera.position.y += (-mouseY * 0.06 - camera.position.y + 0.15) * 0.04;
         camera.lookAt(0, 0, 0);
 
         renderer.render(scene, camera);
