@@ -1,7 +1,7 @@
 import { createSupabaseClient, formatMoney, loadRuntimeConfig, safeParseJson, slugify, TABLES, toSentence } from './runtime.js';
 import { fitnessServices, fallbackClasses, fallbackPlans, fallbackTestimonials, fallbackTrainers, fitnessGoals, membershipTypes, workoutPresets } from './data.js';
 import { applyDynamicImage, getDynamicImages } from './images.js';
-import { createAuthScene, createCtaScene, createHeroScene } from './three.js';
+import { createAuthScene, createCtaScene, createHeroScene, createHero3DScene } from './three.js';
 import { setupPageAnimations } from './animations.js';
 
 const state = {
@@ -658,12 +658,16 @@ async function renderHomePage() {
 
     await ensureThreeLibrary();
     const heroCanvas = qs('#hero-canvas');
+    const hero3DCanvas = qs('#hero-3d-canvas');
     const ctaCanvas = qs('#cta-canvas');
     const authCanvas = qs('#auth-canvas');
     state.scenes.forEach((scene) => scene?.destroy?.());
     state.scenes = [];
     if (heroCanvas) {
         state.scenes.push(createHeroScene(heroCanvas));
+    }
+    if (hero3DCanvas) {
+        state.scenes.push(createHero3DScene(hero3DCanvas));
     }
     if (ctaCanvas) {
         state.scenes.push(createCtaScene(ctaCanvas));
@@ -1694,9 +1698,13 @@ async function bootThreeScenes() {
     }
     if (state.page === 'home') {
         const heroCanvas = qs('#hero-canvas');
+        const hero3DCanvas = qs('#hero-3d-canvas');
         const ctaCanvas = qs('#cta-canvas');
         if (heroCanvas) {
             state.scenes.push(createHeroScene(heroCanvas));
+        }
+        if (hero3DCanvas) {
+            state.scenes.push(createHero3DScene(hero3DCanvas));
         }
         if (ctaCanvas) {
             state.scenes.push(createCtaScene(ctaCanvas));

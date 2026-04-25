@@ -20,7 +20,7 @@
                     <span>FitZone</span>
                 </a>
                 <div class="nav-links">
-                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#home" class="nav-link">Home</a>
                     <a href="#services" class="nav-link">Services</a>
                     <a href="#trainers" class="nav-link">Trainers</a>
                     <a href="#plans" class="nav-link">Plans</a>
@@ -47,40 +47,65 @@
 
         <!-- 3D Hero Section -->
         <section id="home" class="hero">
-            <canvas id="hero-canvas"></canvas>
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <i class="fas fa-fire"></i> Premium Fitness Experience
+            <div class="hero-bg">
+                <canvas id="hero-canvas"></canvas>
+            </div>
+            <div class="hero-container">
+                <div class="hero-left">
+                    <div class="hero-badge">
+                        <i class="fas fa-fire"></i> Premium Fitness Experience
+                    </div>
+                    <h1 class="hero-title">
+                        Transform Your Body,<br>
+                        <span class="gradient-text">Elevate Your Life</span>
+                    </h1>
+                    <p class="hero-description">
+                        Join thousands who have already started their fitness journey. Expert trainers, 
+                        state-of-the-art equipment, and a community that motivates you every step.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-value" data-count="5000">0</span>
+                            <span class="stat-label">Active Members</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-count="50">0</span>
+                            <span class="stat-label">Expert Trainers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-count="100">0</span>
+                            <span class="stat-label">Classes Weekly</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="signup.html" class="btn btn-primary btn-lg">
+                            Start Free Trial <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#services" class="btn btn-ghost btn-lg">
+                            <i class="fas fa-play"></i> Watch Demo
+                        </a>
+                    </div>
                 </div>
-                <h1 class="hero-title">
-                    Transform Your Body,<br>
-                    <span class="gradient-text">Elevate Your Life</span>
-                </h1>
-                <p class="hero-description">
-                    Join thousands who have already started their fitness journey. Expert trainers, 
-                    state-of-the-art equipment, and a community that motivates you every step.
-                </p>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-value" data-count="5000">0</span>
-                        <span class="stat-label">Active Members</span>
+                <div class="hero-right">
+                    <div class="hero-3d-wrapper">
+                        <canvas id="hero-3d-canvas"></canvas>
                     </div>
-                    <div class="stat">
-                        <span class="stat-value" data-count="50">0</span>
-                        <span class="stat-label">Expert Trainers</span>
+                    <div class="hero-floating-cards">
+                        <div class="floating-card">
+                            <i class="fas fa-heartbeat"></i>
+                            <div>
+                                <span class="fc-value">98%</span>
+                                <span class="fc-label">Success Rate</span>
+                            </div>
+                        </div>
+                        <div class="floating-card">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <span class="fc-value">24/7</span>
+                                <span class="fc-label">Access</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="stat">
-                        <span class="stat-value" data-count="100">0</span>
-                        <span class="stat-label">Classes Weekly</span>
-                    </div>
-                </div>
-                <div class="hero-buttons">
-                    <a href="signup.html" class="btn btn-primary btn-lg">
-                        Start Free Trial <i class="fas fa-arrow-right"></i>
-                    </a>
-                    <a href="#services" class="btn btn-ghost btn-lg">
-                        <i class="fas fa-play"></i> Watch Demo
-                    </a>
                 </div>
             </div>
             <div class="hero-scroll">
@@ -102,7 +127,7 @@
                 <div class="services-grid" id="services-grid">
                     <div class="service-card" data-type="gym">
                         <div class="service-image">
-                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Gym Equipment" class="lazy-image" data-src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600">
+                            <img src="https://i.pinimg.com/1200x/a8/2f/40/a82f40fb873d9ff3a982f57aec5dce1c.jpg" alt="Gym Equipment" class="lazy-image" data-src="https://i.pinimg.com/1200x/a8/2f/40/a82f40fb873d9ff3a982f57aec5dce1c.jpg">
                         </div>
                         <div class="service-content glass-card">
                             <div class="service-icon">
@@ -119,7 +144,7 @@
                     </div>
                     <div class="service-card" data-type="yoga">
                         <div class="service-image">
-                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Yoga Class" class="lazy-image" data-src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600">
+                            <img src="https://i.pinimg.com/1200x/86/86/ca/8686ca818a2329579dba9e621375cf01.jpg" alt="Yoga Class" class="lazy-image" data-src="https://i.pinimg.com/1200x/86/86/ca/8686ca818a2329579dba9e621375cf01.jpg">
                         </div>
                         <div class="service-content glass-card">
                             <div class="service-icon">
