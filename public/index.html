@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone - Premium Fitness Center</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="home">
+    <div id="app" class="dark">
+        <!-- Navigation -->
+        <nav class="navbar glass-nav">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <span>FitZone</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#trainers" class="nav-link">Trainers</a>
+                    <a href="#plans" class="nav-link">Plans</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <div class="nav-actions">
+                    <button id="theme-toggle" class="theme-btn" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="auth-buttons" id="auth-buttons">
+                        <a href="login.html" class="btn btn-ghost">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                    <div class="user-menu hidden" id="user-menu">
+                    <a href="dashboard.html" class="btn btn-ghost" data-user-nav="dashboard">Dashboard</a>
+                        <button id="logout-btn" class="btn btn-outline">Logout</button>
+                    </div>
+                </div>
+                <button class="mobile-toggle" id="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- 3D Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-bg">
+                <canvas id="hero-canvas"></canvas>
+            </div>
+            <div class="hero-container">
+                <div class="hero-left">
+                    <div class="hero-badge">
+                        <i class="fas fa-fire"></i> Premium Fitness Experience
+                    </div>
+                    <h1 class="hero-title">
+                        Transform Your Body,<br>
+                        <span class="gradient-text">Elevate Your Life</span>
+                    </h1>
+                    <p class="hero-description">
+                        Join thousands who have already started their fitness journey. Expert trainers, 
+                        state-of-the-art equipment, and a community that motivates you every step.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-value" data-count="5000">0</span>
+                            <span class="stat-label">Active Members</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-count="50">0</span>
+                            <span class="stat-label">Expert Trainers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" data-count="100">0</span>
+                            <span class="stat-label">Classes Weekly</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="signup.html" class="btn btn-primary btn-lg">
+                            Start Free Trial <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#services" class="btn btn-ghost btn-lg">
+                            <i class="fas fa-play"></i> Watch Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="hero-3d-wrapper">
+                        <canvas id="hero-3d-canvas"></canvas>
+                    </div>
+                    <div class="hero-floating-cards">
+                        <div class="floating-card">
+                            <i class="fas fa-heartbeat"></i>
+                            <div>
+                                <span class="fc-value">98%</span>
+                                <span class="fc-label">Success Rate</span>
+                            </div>
+                        </div>
+                        <div class="floating-card">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <span class="fc-value">24/7</span>
+                                <span class="fc-label">Access</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll">
+                <div class="scroll-indicator">
+                    <div class="mouse"></div>
+                    <span>Scroll to explore</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Our Services</span>
+                    <h2 class="section-title">What We Offer</h2>
+                    <p class="section-subtitle">Comprehensive fitness solutions tailored to your goals</p>
+                </div>
+                <div class="services-grid" id="services-grid">
+                    <div class="service-card" data-type="gym">
+                        <div class="service-image">
+                            <img src="https://i.pinimg.com/1200x/a8/2f/40/a82f40fb873d9ff3a982f57aec5dce1c.jpg" alt="Gym Equipment" class="lazy-image" data-src="https://i.pinimg.com/1200x/a8/2f/40/a82f40fb873d9ff3a982f57aec5dce1c.jpg">
+                        </div>
+                        <div class="service-content glass-card">
+                            <div class="service-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <h3>State-of-the-art Gym</h3>
+                            <p>Premium equipment for all your strength training needs</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Latest equipment</li>
+                                <li><i class="fas fa-check"></i> Personal training</li>
+                                <li><i class="fas fa-check"></i> 24/7 access</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card" data-type="yoga">
+                        <div class="service-image">
+                            <img src="https://i.pinimg.com/1200x/86/86/ca/8686ca818a2329579dba9e621375cf01.jpg" alt="Yoga Class" class="lazy-image" data-src="https://i.pinimg.com/1200x/86/86/ca/8686ca818a2329579dba9e621375cf01.jpg">
+                        </div>
+                        <div class="service-content glass-card">
+                            <div class="service-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <h3>Yoga & Wellness</h3>
+                            <p>Find balance with our expert-led yoga classes</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> All levels</li>
+                                <li><i class="fas fa-check"></i> Meditation space</li>
+                                <li><i class="fas fa-check"></i> Flexible timing</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card" data-type="cardio">
+                        <div class="service-image">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Cardio Zone" class="lazy-image" data-src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=600">
+                        </div>
+                        <div class="service-content glass-card">
+                            <div class="service-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3>Cardio Zone</h3>
+                            <p>Burn calories with our extensive cardio section</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Treadmills</li>
+                                <li><i class="fas fa-check"></i> Spin classes</li>
+                                <li><i class="fas fa-check"></i> Rowing machines</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card" data-type="strength">
+                        <div class="service-image">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Strength Training" class="lazy-image" data-src="https://images.unsplash.com/photo-1581009146145-b5ef050c149a?w=600">
+                        </div>
+                        <div class="service-content glass-card">
+                            <div class="service-icon">
+                                <i class="fas fa-fire-alt"></i>
+                            </div>
+                            <h3>Strength Training</h3>
+                            <p>Build muscle with progressive programs</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Free weights</li>
+                                <li><i class="fas fa-check"></i> Machines</li>
+                                <li><i class="fas fa-check"></i> Training plans</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trainers Section -->
+        <section id="trainers" class="section bg-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Meet the Experts</span>
+                    <h2 class="section-title">Our Certified Trainers</h2>
+                    <p class="section-subtitle">Learn from the best in the industry</p>
+                </div>
+                <div class="trainers-grid" id="trainers-grid">
+                    <!-- Dynamically loaded trainers -->
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership Plans Section -->
+        <section id="plans" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Pricing</span>
+                    <h2 class="section-title">Choose Your Plan</h2>
+                    <p class="section-subtitle">Flexible plans for every fitness journey</p>
+                </div>
+                <div class="plans-toggle">
+                    <button class="toggle-btn active" data-billing="monthly">Monthly</button>
+                    <button class="toggle-btn" data-billing="yearly">Yearly <span class="discount-badge">-20%</span></button>
+                </div>
+                <div class="plans-grid" id="plans-grid">
+                    <!-- Dynamically loaded plans -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section bg-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Testimonials</span>
+                    <h2 class="section-title">What Members Say</h2>
+                    <p class="section-subtitle">Real stories from real members</p>
+                </div>
+                <div class="testimonials-slider" id="testimonials-slider">
+                    <!-- Dynamically loaded testimonials -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-bg">
+                <canvas id="cta-canvas"></canvas>
+            </div>
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Start Your Journey?</h2>
+                    <p>Join today and get your first month at 50% off!</p>
+                    <a href="signup.html" class="btn btn-primary btn-lg">
+                        Get Started Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Contact Us</span>
+                    <h2 class="section-title">Get in Touch</h2>
+                    <p class="section-subtitle">We'd love to hear from you</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-card glass-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Location</h3>
+                            <p>123 Fitness Street, Gym City, GC 12345</p>
+                        </div>
+                        <div class="contact-card glass-card">
+                            <i class="fas fa-phone"></i>
+                            <h3>Phone</h3>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                        <div class="contact-card glass-card">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Email</h3>
+                            <p>hello@fitzone.com</p>
+                        </div>
+                        <div class="contact-card glass-card">
+                            <i class="fas fa-clock"></i>
+                            <h3>Hours</h3>
+                            <p>24/7 Member Access</p>
+                        </div>
+                    </div>
+                    <form class="contact-form glass-card" id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="How can we help?">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            Send Message <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <div class="logo-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <span>FitZone</span>
+                        </div>
+                        <p>Transform your life with our comprehensive fitness programs and expert guidance.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#trainers">Trainers</a></li>
+                            <li><a href="#plans">Pricing</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-newsletter">
+                        <h4>Stay Updated</h4>
+                        <p>Subscribe for tips and exclusive offers</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Enter your email">
+                            <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                        </form>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 FitZone. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="loader"></div>
+        </div>
+
+        <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
