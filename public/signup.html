@@ -5,14 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - FitZone</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body class="auth-page" data-page="auth">
     <div id="app">
-        <div class="auth-wrapper">
-            <div class="auth-bg-canvas">
-                <canvas id="auth-canvas"></canvas>
+        <div class="auth-wrap">
+            <div class="auth-visual">
+                <video autoplay muted loop playsinline>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-man-lifting-weights-in-gym-43793.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay"></div>
             </div>
             <div class="auth-card">
                 <div class="auth-header">
@@ -23,60 +26,37 @@
                     <h1>Create Account</h1>
                     <p>Start your fitness journey today</p>
                 </div>
-                <form id="signup-form" class="auth-form">
+                <form class="auth-form" id="signup-form">
                     <div class="form-group">
-                        <label for="fullname">Full Name</label>
-                        <div class="input-icon">
+                        <label>Full Name</label>
+                        <div class="input-wrap">
                             <i class="fas fa-user"></i>
-                            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                            <input type="text" placeholder="Enter your name" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="email">Email</label>
-                        <div class="input-icon">
+                        <label>Email</label>
+                        <div class="input-wrap">
                             <i class="fas fa-envelope"></i>
-                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            <input type="email" placeholder="Enter your email" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="password">Password</label>
-                        <div class="input-icon">
+                        <label>Password</label>
+                        <div class="input-wrap">
                             <i class="fas fa-lock"></i>
-                            <input type="password" id="password" name="password" placeholder="Create a password (min 8 chars)" required minlength="8">
-                            <button type="button" class="password-toggle" onclick="togglePassword()">
-                                <i class="fas fa-eye"></i>
-                            </button>
+                            <input type="password" placeholder="Create password" required minlength="8">
                         </div>
                     </div>
-                    <div class="form-row-split">
-                        <div class="form-group">
-                            <label for="goal">Fitness Goal</label>
-                            <select id="goal" name="goal">
-                                <option value="general_fitness">General Fitness</option>
-                                <option value="weight_loss">Weight Loss</option>
-                                <option value="muscle_building">Muscle Building</option>
-                                <option value="athletic_training">Athletic Training</option>
-                                <option value="flexibility">Flexibility</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="membership">Plan</label>
-                            <select id="membership" name="membership">
-                                <option value="basic">Basic - Free</option>
-                                <option value="premium">Premium - $59.99/mo</option>
-                                <option value="vip">VIP - $99.99/mo</option>
-                            </select>
-                        </div>
+                    <div class="form-group">
+                        <label>I agree to the</label>
+                        <label class="checkbox">
+                            <input type="checkbox" required>
+                            <span class="checkmark"></span>
+                            Terms & Privacy Policy
+                        </label>
                     </div>
-                    <label class="checkbox-custom">
-                        <input type="checkbox" name="terms" required>
-                        <span class="checkbox-mark"></span>
-                        I agree to the <a href="#">Terms</a> and <a href="#">Privacy</a>
-                    </label>
-                    <button type="submit" class="btn btn-primary btn-lg btn-block">
-                        <span>Create Account</span>
-                        <i class="fas fa-user-plus"></i>
-                    </button>
+                    <button type="submit" class="btn btn-primary btn-lg">Create Account <i class="fas fa-user-plus"></i></button>
                 </form>
                 <div class="auth-footer">
                     <p>Already have an account? <a href="login.html">Login</a></p>
@@ -87,7 +67,6 @@
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -5,198 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - FitZone</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body data-page="dashboard">
     <div id="app">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <a href="index.html" class="logo">
-                <div class="logo-icon"><i class="fas fa-dumbbell"></i></div>
-                <span>FitZone</span>
-            </a>
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="sidebar-link active">
-                    <i class="fas fa-th-large"></i> Dashboard
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"><i class="fas fa-dumbbell"></i></div>
+                    <span>FitZone</span>
                 </a>
-                <a href="#bookings" class="sidebar-link">
-                    <i class="fas fa-calendar-alt"></i> Bookings
-                </a>
-                <a href="#workouts" class="sidebar-link">
-                    <i class="fas fa-dumbbell"></i> Workouts
-                </a>
-                <a href="#diet" class="sidebar-link">
-                    <i class="fas fa-utensils"></i> Diet
-                </a>
-                <a href="#progress" class="sidebar-link">
-                    <i class="fas fa-chart-line"></i> Progress
-                </a>
-                <a href="#settings" class="sidebar-link">
-                    <i class="fas fa-cog"></i> Settings
-                </a>
-            </nav>
-            <div class="sidebar-footer">
-                <a href="index.html" class="sidebar-link">
-                    <i class="fas fa-home"></i> Home
-                </a>
-                <button id="logout-btn" class="sidebar-link">
-                    <i class="fas fa-sign-out-alt"></i> Logout
-                </button>
-            </div>
-        </aside>
-
-        <!-- Main Content -->
-        <main class="dashboard-main">
-            <header class="dashboard-header">
-                <div class="header-title">
-                    <h1>Welcome back, <span id="user-name">Athlete</span></h1>
-                    <p>Here's your fitness overview</p>
+                <nav class="sidebar-nav">
+                    <a href="#" class="sidebar-link active"><i class="fas fa-grid-2"></i> Dashboard</a>
+                    <a href="#bookings"><i class="fas fa-calendar"></i> Bookings</a>
+                    <a href="#workouts"><i class="fas fa-dumbbell"></i> Workouts</a>
+                    <a href="#diet"><i class="fas fa-utensils"></i> Diet Plan</a>
+                    <a href="#progress"><i class="fas fa-chart-line"></i> Progress</a>
+                </nav>
+                <div class="sidebar-footer">
+                    <a href="index.html" class="sidebar-link"><i class="fas fa-home"></i> Home</a>
+                    <button class="sidebar-link" id="logout-btn"><i class="fas fa-sign-out"></i> Logout</button>
                 </div>
-                <div class="header-actions">
-                    <button id="theme-toggle" class="theme-btn"><i class="fas fa-moon"></i></button>
-                </div>
-            </header>
-
-            <!-- Stats -->
-            <div class="dashboard-stats">
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
-                    <div class="stat-content">
-                        <h3 id="classes-attended">0</h3>
+            </aside>
+            <main class="dashboard-main">
+                <header class="dash-header">
+                    <h1>Welcome, <span>Athlete</span></h1>
+                </header>
+                <div class="dash-stats">
+                    <div class="dash-stat">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>24</h3>
                         <p>Classes Attended</p>
                     </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-fire"></i></div>
-                    <div class="stat-content">
-                        <h3 id="streak-days">0</h3>
+                    <div class="dash-stat">
+                        <i class="fas fa-fire"></i>
+                        <h3>7</h3>
                         <p>Day Streak</p>
                     </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
-                    <div class="stat-content">
-                        <h3 id="achievements">0</h3>
+                    <div class="dash-stat">
+                        <i class="fas fa-trophy"></i>
+                        <h3>12</h3>
                         <p>Achievements</p>
                     </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
-                    <div class="stat-content">
-                        <h3 id="hours-trained">0h</h3>
+                    <div class="dash-stat">
+                        <i class="fas fa-clock"></i>
+                        <h3>48h</h3>
                         <p>Hours Trained</p>
                     </div>
                 </div>
-            </div>
-
-            <!-- Main Grid -->
-            <div class="dashboard-grid">
-                <!-- Upcoming Classes -->
-                <div class="dashboard-card">
-                    <div class="card-header">
-                        <h2><i class="fas fa-calendar-alt"></i> Upcoming Classes</h2>
-                        <button class="btn btn-sm btn-primary" onclick="showBookingModal()">
-                            <i class="fas fa-plus"></i> Book
-                        </button>
-                    </div>
-                    <div class="card-content" id="upcoming-bookings">
-                        <div class="empty-state">
-                            <i class="fas fa-calendar-times"></i>
+                <div class="dash-grid">
+                    <div class="dash-card">
+                        <h2><i class="fas fa-calendar"></i> Upcoming Classes</h2>
+                        <div class="empty">
+                            <i class="fas fa-calendar-xmark"></i>
                             <p>No upcoming bookings</p>
-                            <button class="btn btn-sm btn-primary" onclick="showBookingModal()">Book Now</button>
+                            <a href="#" class="btn btn-primary btn-sm">Book Now</a>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <h2><i class="fas fa-dumbbell"></i> Today's Workout</h2>
+                        <div class="empty">
+                            <i class="fas fa-dumbbell"></i>
+                            <p>No workout scheduled</p>
+                            <a href="#" class="btn btn-primary btn-sm">Start Workout</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Workout Plan -->
-                <div class="dashboard-card">
-                    <div class="card-header">
-                        <h2><i class="fas fa-dumbbell"></i> My Workout</h2>
-                        <button class="btn btn-sm btn-ghost" onclick="showWorkoutPlan()">View All</button>
-                    </div>
-                    <div class="card-content" id="workout-plan">
-                        <div class="workout-preview">
-                            <h4>Current: <span id="current-focus">Full Body</span></h4>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 0%"></div>
-                            </div>
-                            <span id="progress-text">0% Complete</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Diet Plan -->
-                <div class="dashboard-card">
-                    <div class="card-header">
-                        <h2><i class="fas fa-utensils"></i> Diet Plan</h2>
-                    </div>
-                    <div class="card-content" id="diet-plan">
-                        <div class="meal-list">
-                            <div class="meal-item">
-                                <span class="meal-time">Breakfast</span>
-                                <span class="meal-calories">450 kcal</span>
-                            </div>
-                            <div class="meal-item">
-                                <span class="meal-time">Lunch</span>
-                                <span class="meal-calories">620 kcal</span>
-                            </div>
-                            <div class="meal-item">
-                                <span class="meal-time">Dinner</span>
-                                <span class="meal-calories">580 kcal</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Activity -->
-                <div class="dashboard-card">
-                    <div class="card-header">
-                        <h2><i class="fas fa-running"></i> Recent Activity</h2>
-                    </div>
-                    <div class="card-content">
-                        <div class="activity-list">
-                            <div class="activity-item">
-                                <div class="activity-icon"><i class="fas fa-dumbbell"></i></div>
-                                <div class="activity-details">
-                                    <span class="activity-title">Upper Body Strength</span>
-                                    <span class="activity-time">Today, 10:30 AM</span>
-                                </div>
-                                <span class="activity-duration">45 min</span>
-                            </div>
-                            <div class="activity-item">
-                                <div class="activity-icon"><i class="fas fa-bicycle"></i></div>
-                                <div class="activity-details">
-                                    <span class="activity-title">Cardio Session</span>
-                                    <span class="activity-time">Yesterday, 6:00 PM</span>
-                                </div>
-                                <span class="activity-duration">30 min</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <!-- Modals -->
-        <div class="modal" id="booking-modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Book a Class</h2>
-                    <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
-                </div>
-                <div class="modal-body">
-                    <p>Booking form coming soon...</p>
-                </div>
-            </div>
+            </main>
         </div>
-
         <div class="toast-container" id="toast-container"></div>
     </div>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script type="module" src="js/app.js"></script>
 </body>
 </html>

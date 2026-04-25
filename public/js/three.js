@@ -1,68 +1,67 @@
+// Simple particle animations for hero background
+
 export function createHeroScene(canvas) {
-    if (!canvas) return null;
-    if (!window.THREE) return null;
+    if (!canvas || !window.THREE) return null;
     
     const THREE = window.THREE;
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     
-    const width = canvas.clientWidth || canvas.parentElement?.clientWidth || 800;
-    const height = canvas.clientHeight || canvas.parentElement?.clientHeight || 600;
+    const width = canvas.clientWidth || 800;
+    const height = canvas.clientHeight || 600;
     renderer.setSize(width, height);
     
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 100);
     camera.position.z = 5;
     
-    // Ambient light
-    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    // Ambient
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
     
-    // Simple particles
+    // Particles
     const particles = new THREE.Group();
-    const particleGeo = new THREE.SphereGeometry(0.03, 8, 8);
-    const particleMat = new THREE.MeshBasicMaterial({ color: 0xff6b35, transparent: true, opacity: 0.6 });
-    const particleMat2 = new THREE.MeshBasicMaterial({ color: 0x00d4ff, transparent: true, opacity: 0.5 });
+    const geo = new THREE.SphereGeometry(0.04, 8, 8);
+    const mat1 = new THREE.MeshBasicMaterial({ color: 0xff6b35, transparent: true, opacity: 0.6 });
+    const mat2 = new THREE.MeshBasicMaterial({ color: 0x00d4ff, transparent: true, opacity: 0.5 });
     
-    for (let i = 0; i < 50; i++) {
-        const p = new THREE.Mesh(particleGeo, i % 2 === 0 ? particleMat : particleMat2);
+    for (let i = 0; i < 40; i++) {
+        const p = new THREE.Mesh(geo, i % 2 === 0 ? mat1 : mat2);
         p.position.set(
+            (Math.random() - 0.5) * 10,
             (Math.random() - 0.5) * 8,
-            (Math.random() - 0.5) * 6,
             (Math.random() - 0.5) * 4
         );
-        p.userData.speed = 0.2 + Math.random() * 0.5;
+        p.userData.speed = 0.3 + Math.random() * 0.5;
         p.userData.offset = Math.random() * Math.PI * 2;
         particles.add(p);
     }
     scene.add(particles);
     
-    // Rings
+    // Orbital rings
     const rings = new THREE.Group();
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.15, side: THREE.DoubleSide });
-    
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.12, side: THREE.DoubleSide });
     for (let i = 0; i < 3; i++) {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.8 + i * 0.3, 0.015, 8, 48), ringMat);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.6 + i * 0.25, 0.012, 8, 48), ringMat);
         ring.rotation.x = Math.PI / 2;
-        ring.userData.speed = 0.3 + i * 0.15;
+        ring.userData.speed = 0.25 + i * 0.12;
         rings.add(ring);
     }
     rings.position.z = -2;
     scene.add(rings);
     
-    let mouseX = 0, mouseY = 0;
-    let rafId = 0;
+    let mouseX = 0, mouseY = 0, rafId = 0;
     
-    const pointerMove = (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         const rect = canvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        mouseY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    };
-    canvas.addEventListener('pointermove', pointerMove);
+        if (rect.width && rect.height) {
+            mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            mouseY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        }
+    });
     
     const resize = () => {
-        const w = canvas.clientWidth || canvas.parentElement?.clientWidth || 800;
-        const h = canvas.clientHeight || canvas.parentElement?.clientHeight || 600;
+        const w = canvas.clientWidth || 800;
+        const h = canvas.clientHeight || 600;
         renderer.setSize(w, h);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
@@ -70,26 +69,20 @@ export function createHeroScene(canvas) {
     window.addEventListener('resize', resize);
     
     const start = performance.now();
-    
     const render = (time) => {
-        const elapsed = (time - start) * 0.001;
+        const t = (time - start) * 0.001;
         
-        // Animate particles
         particles.children.forEach((p, i) => {
-            p.position.y += Math.sin(elapsed * p.userData.speed + p.userData.offset) * 0.003;
-            p.position.x += Math.cos(elapsed * p.userData.speed * 0.5 + p.userData.offset) * 0.002;
+            p.position.y += Math.sin(t * p.userData.speed + p.userData.offset) * 0.004;
+            p.position.x += Math.cos(t * p.userData.speed * 0.5) * 0.003;
         });
         
-        // Animate rings
-        rings.children.forEach((ring, i) => {
-            ring.rotation.z = elapsed * ring.userData.speed;
-            ring.rotation.x = Math.PI / 2 + Math.sin(elapsed * 0.3 + i) * 0.1;
+        rings.children.forEach((r, i) => {
+            r.rotation.z = t * r.userData.speed;
         });
         
-        // Camera movement
-        camera.position.x += (mouseX * 0.3 - camera.position.x) * 0.03;
-        camera.position.y += (mouseY * 0.2 - camera.position.y) * 0.03;
-        camera.lookAt(0, 0, 0);
+        camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.02;
+        camera.position.y += (mouseY * 0.3 - camera.position.y) * 0.02;
         
         renderer.render(scene, camera);
         rafId = requestAnimationFrame(render);
@@ -101,23 +94,13 @@ export function createHeroScene(canvas) {
         scene, camera, renderer,
         destroy() {
             cancelAnimationFrame(rafId);
-            canvas.removeEventListener('pointermove', pointerMove);
+            canvas.removeEventListener('pointermove', canvas._pointer);
             window.removeEventListener('resize', resize);
             renderer.dispose();
         }
     };
 }
 
-export function createAuthScene(canvas) {
-    if (!canvas) return null;
-    return createHeroScene(canvas);
-}
-
-export function createCtaScene(canvas) {
-    if (!canvas) return null;
-    return createHeroScene(canvas);
-}
-
-export function createHero3DScene(canvas) {
-    return createHeroScene(canvas);
-}
+export function createAuthScene(canvas) { return createHeroScene(canvas); }
+export function createCtaScene(canvas) { return createHeroScene(canvas); }
+export function createHero3DScene(canvas) { return createHeroScene(canvas); }
