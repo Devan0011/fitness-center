@@ -7,16 +7,15 @@
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 </head>
 <body data-page="home">
-    <div id="app" class="dark">
+    <div id="app">
         <!-- Navigation -->
         <nav class="navbar glass-nav">
             <div class="nav-container">
                 <a href="index.html" class="logo">
-                    <div class="logo-icon">
-                        <i class="fas fa-dumbbell"></i>
-                    </div>
+                    <div class="logo-icon"><i class="fas fa-dumbbell"></i></div>
                     <span>FitZone</span>
                 </a>
                 <div class="nav-links">
@@ -27,31 +26,33 @@
                     <a href="#contact" class="nav-link">Contact</a>
                 </div>
                 <div class="nav-actions">
-                    <button id="theme-toggle" class="theme-btn" title="Toggle Theme">
-                        <i class="fas fa-moon"></i>
-                    </button>
+                    <button id="theme-toggle" class="theme-btn" title="Toggle Theme"><i class="fas fa-moon"></i></button>
                     <div class="auth-buttons" id="auth-buttons">
                         <a href="login.html" class="btn btn-ghost">Login</a>
                         <a href="signup.html" class="btn btn-primary">Sign Up</a>
                     </div>
                     <div class="user-menu hidden" id="user-menu">
-                    <a href="dashboard.html" class="btn btn-ghost" data-user-nav="dashboard">Dashboard</a>
+                        <a href="dashboard.html" class="btn btn-ghost" data-user-nav="dashboard">Dashboard</a>
                         <button id="logout-btn" class="btn btn-outline">Logout</button>
                     </div>
                 </div>
-                <button class="mobile-toggle" id="mobile-toggle">
-                    <i class="fas fa-bars"></i>
-                </button>
+                <button class="mobile-toggle" id="mobile-toggle"><i class="fas fa-bars"></i></button>
             </div>
         </nav>
 
-        <!-- Hero Section -->
+        <!-- Hero Section with Video -->
         <section id="home" class="hero">
-            <div class="hero-bg-wrap">
+            <div class="hero-video-wrap">
+                <video class="hero-video" autoplay muted loop playsinline>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-man-doing-exercise-with-heavy-ropes-in-the-gym-34464.mp4" type="video/mp4">
+                </video>
+                <div class="hero-video-overlay"></div>
+            </div>
+            <div class="hero-canvas-wrap">
                 <canvas id="hero-canvas"></canvas>
             </div>
             <div class="hero-wrapper">
-                <div class="hero-side hero-left">
+                <div class="hero-content">
                     <div class="hero-label">
                         <span class="hero-label-dot"></span>
                         <span>Premium Fitness Platform</span>
@@ -61,11 +62,16 @@
                         <span class="hero-heading-accent">Perfect</span> Physique
                     </h1>
                     <p class="hero-text">
-                        Experience world-class training with elite coaches, 
-                        cutting-edge equipment, and a community that pushes 
-                        you beyond limits.
+                        Experience world-class training with elite coaches, cutting-edge equipment, 
+                        and a community that pushes you beyond limits.
                     </p>
-                    <div class="hero-metrics">
+                    <div class="hero-actions">
+                        <a href="signup.html" class="btn btn-primary btn-lg">Begin Journey <i class="fas fa-arrow-right"></i></a>
+                        <a href="#services" class="btn btn-ghost btn-lg"><i class="fas fa-compass"></i> Explore</a>
+                    </div>
+                </div>
+                <div class="hero-right-side">
+                    <div class="hero-metrics-glass">
                         <div class="hero-metric">
                             <span class="hero-metric-num" data-count="8500">0</span>
                             <span class="hero-metric-label">Active Athletes</span>
@@ -79,37 +85,20 @@
                             <span class="hero-metric-label">Weekly Sessions</span>
                         </div>
                     </div>
-                    <div class="hero-actions">
-                        <a href="signup.html" class="btn btn-primary btn-lg">
-                            Begin Journey <i class="fas fa-arrow-right"></i>
-                        </a>
-                        <a href="#services" class="btn btn-ghost btn-lg">
-                            <i class="fas fa-compass"></i> Explore
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-side hero-right">
-                    <div class="hero-3d-container">
-                        <canvas id="hero-3d-canvas"></canvas>
-                    </div>
-                    <div class="hero-overlay-stats">
-                        <div class="overlay-stat">
+                    <div class="hero-overlay-cards">
+                        <div class="overlay-card">
                             <i class="fas fa-bolt"></i>
-                            <span class="overlay-stat-value">POWER</span>
-                            <span class="overlay-stat-label">Training</span>
+                            <div><span class="oc-value">POWER</span><span class="oc-label">Training</span></div>
                         </div>
-                        <div class="overlay-stat">
+                        <div class="overlay-card">
                             <i class="fas fa-heart"></i>
-                            <span class="overlay-stat-value">CARDIO</span>
-                            <span class="overlay-stat-label">Endurance</span>
+                            <div><span class="oc-value">CARDIO</span><span class="oc-label">Endurance</span></div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="hero-indicator">
-                <div class="scroll-mouse">
-                    <span class="scroll-line"></span>
-                </div>
+                <div class="scroll-mouse"><span class="scroll-line"></span></div>
                 <span class="scroll-text">Scroll to Discover</span>
             </div>
         </section>
@@ -125,12 +114,10 @@
                 <div class="services-grid" id="services-grid">
                     <div class="service-card" data-type="gym">
                         <div class="service-image">
-                            <img src="https://i.pinimg.com/1200x/a8/2f/40/a82f40fb873d9ff3a982f57aec5dce1c.jpg" alt="Gym Equipment" class="lazy-image" data-src="https://i.pinimg.com/1200x/a8/2f/40/a82f40fb873d9ff3a982f57aec5dce1c.jpg">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600" alt="Gym Equipment" class="lazy-image">
                         </div>
-                        <div class="service-content glass-card">
-                            <div class="service-icon">
-                                <i class="fas fa-dumbbell"></i>
-                            </div>
+                        <div class="service-content">
+                            <div class="service-icon"><i class="fas fa-dumbbell"></i></div>
                             <h3>State-of-the-art Gym</h3>
                             <p>Premium equipment for all your strength training needs</p>
                             <ul class="service-features">
@@ -142,12 +129,10 @@
                     </div>
                     <div class="service-card" data-type="yoga">
                         <div class="service-image">
-                            <img src="https://i.pinimg.com/1200x/86/86/ca/8686ca818a2329579dba9e621375cf01.jpg" alt="Yoga Class" class="lazy-image" data-src="https://i.pinimg.com/1200x/86/86/ca/8686ca818a2329579dba9e621375cf01.jpg">
+                            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb420e6b?w=600" alt="Yoga Class" class="lazy-image">
                         </div>
-                        <div class="service-content glass-card">
-                            <div class="service-icon">
-                                <i class="fas fa-spa"></i>
-                            </div>
+                        <div class="service-content">
+                            <div class="service-icon"><i class="fas fa-spa"></i></div>
                             <h3>Yoga & Wellness</h3>
                             <p>Find balance with our expert-led yoga classes</p>
                             <ul class="service-features">
@@ -159,12 +144,10 @@
                     </div>
                     <div class="service-card" data-type="cardio">
                         <div class="service-image">
-                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Cardio Zone" class="lazy-image" data-src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=600">
+                            <img src="https://images.unsplash.com/photo-1534258936925-c48948d2438b?w=600" alt="Cardio Zone" class="lazy-image">
                         </div>
-                        <div class="service-content glass-card">
-                            <div class="service-icon">
-                                <i class="fas fa-heartbeat"></i>
-                            </div>
+                        <div class="service-content">
+                            <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
                             <h3>Cardio Zone</h3>
                             <p>Burn calories with our extensive cardio section</p>
                             <ul class="service-features">
@@ -176,12 +159,10 @@
                     </div>
                     <div class="service-card" data-type="strength">
                         <div class="service-image">
-                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Strength Training" class="lazy-image" data-src="https://images.unsplash.com/photo-1581009146145-b5ef050c149a?w=600">
+                            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c149a?w=600" alt="Strength Training" class="lazy-image">
                         </div>
-                        <div class="service-content glass-card">
-                            <div class="service-icon">
-                                <i class="fas fa-fire-alt"></i>
-                            </div>
+                        <div class="service-content">
+                            <div class="service-icon"><i class="fas fa-fire-alt"></i></div>
                             <h3>Strength Training</h3>
                             <p>Build muscle with progressive programs</p>
                             <ul class="service-features">
@@ -204,7 +185,6 @@
                     <p class="section-subtitle">Learn from the best in the industry</p>
                 </div>
                 <div class="trainers-grid" id="trainers-grid">
-                    <!-- Dynamically loaded trainers -->
                     <div class="skeleton-card"></div>
                     <div class="skeleton-card"></div>
                     <div class="skeleton-card"></div>
@@ -225,13 +205,11 @@
                     <button class="toggle-btn active" data-billing="monthly">Monthly</button>
                     <button class="toggle-btn" data-billing="yearly">Yearly <span class="discount-badge">-20%</span></button>
                 </div>
-                <div class="plans-grid" id="plans-grid">
-                    <!-- Dynamically loaded plans -->
-                </div>
+                <div class="plans-grid" id="plans-grid"></div>
             </div>
         </section>
 
-        <!-- Testimonials Section -->
+        <!-- Testimonials with Slider -->
         <section id="testimonials" class="section bg-alt">
             <div class="container">
                 <div class="section-header">
@@ -239,8 +217,11 @@
                     <h2 class="section-title">What Members Say</h2>
                     <p class="section-subtitle">Real stories from real members</p>
                 </div>
-                <div class="testimonials-slider" id="testimonials-slider">
-                    <!-- Dynamically loaded testimonials -->
+                <div class="testimonials-slider swiper">
+                    <div class="swiper-wrapper" id="testimonials-wrapper"></div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
                 </div>
             </div>
         </section>
@@ -254,9 +235,7 @@
                 <div class="cta-content">
                     <h2>Ready to Start Your Journey?</h2>
                     <p>Join today and get your first month at 50% off!</p>
-                    <a href="signup.html" class="btn btn-primary btn-lg">
-                        Get Started Now <i class="fas fa-arrow-right"></i>
-                    </a>
+                    <a href="signup.html" class="btn btn-primary btn-lg">Get Started Now <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </section>
@@ -271,28 +250,28 @@
                 </div>
                 <div class="contact-grid">
                     <div class="contact-info">
-                        <div class="contact-card glass-card">
+                        <div class="contact-card">
                             <i class="fas fa-map-marker-alt"></i>
                             <h3>Location</h3>
                             <p>123 Fitness Street, Gym City, GC 12345</p>
                         </div>
-                        <div class="contact-card glass-card">
+                        <div class="contact-card">
                             <i class="fas fa-phone"></i>
                             <h3>Phone</h3>
                             <p>+1 (555) 123-4567</p>
                         </div>
-                        <div class="contact-card glass-card">
+                        <div class="contact-card">
                             <i class="fas fa-envelope"></i>
                             <h3>Email</h3>
                             <p>hello@fitzone.com</p>
                         </div>
-                        <div class="contact-card glass-card">
+                        <div class="contact-card">
                             <i class="fas fa-clock"></i>
                             <h3>Hours</h3>
                             <p>24/7 Member Access</p>
                         </div>
                     </div>
-                    <form class="contact-form glass-card" id="contact-form">
+                    <form class="contact-form" id="contact-form">
                         <div class="form-group">
                             <label for="name">Full Name</label>
                             <input type="text" id="name" name="name" placeholder="John Doe" required>
@@ -309,9 +288,7 @@
                             <label for="message">Message</label>
                             <textarea id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-lg">
-                            Send Message <i class="fas fa-paper-plane"></i>
-                        </button>
+                        <button type="submit" class="btn btn-primary btn-lg">Send Message <i class="fas fa-paper-plane"></i></button>
                     </form>
                 </div>
             </div>
@@ -323,9 +300,7 @@
                 <div class="footer-grid">
                     <div class="footer-brand">
                         <div class="logo">
-                            <div class="logo-icon">
-                                <i class="fas fa-dumbbell"></i>
-                            </div>
+                            <div class="logo-icon"><i class="fas fa-dumbbell"></i></div>
                             <span>FitZone</span>
                         </div>
                         <p>Transform your life with our comprehensive fitness programs and expert guidance.</p>
@@ -373,15 +348,13 @@
         <div class="loading-overlay" id="loading-overlay">
             <div class="loader"></div>
         </div>
-
-        <!-- Toast Notifications -->
-    <div class="toast-container" id="toast-container"></div>
+        <div class="toast-container" id="toast-container"></div>
     </div>
 
-    <!-- External Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script type="module" src="js/app.js"></script>
 </body>
 </html>

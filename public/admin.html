@@ -16,20 +16,20 @@
                 <div class="logo-icon"><i class="fas fa-dumbbell"></i></div>
                 <span>Admin</span>
             </a>
-            <nav class="sidebar-nav">
-                <a href="#" class="sidebar-link active" data-tab="dashboard">
+            <nav class="sidebar-nav" id="admin-nav">
+                <a href="#dashboard" class="sidebar-link active" data-tab="dashboard">
                     <i class="fas fa-chart-line"></i> Dashboard
                 </a>
-                <a href="#" class="sidebar-link" data-tab="users">
+                <a href="#users" class="sidebar-link" data-tab="users">
                     <i class="fas fa-users"></i> Users
                 </a>
-                <a href="#" class="sidebar-link" data-tab="trainers">
+                <a href="#trainers" class="sidebar-link" data-tab="trainers">
                     <i class="fas fa-user-tie"></i> Trainers
                 </a>
-                <a href="#" class="sidebar-link" data-tab="bookings">
+                <a href="#bookings" class="sidebar-link" data-tab="bookings">
                     <i class="fas fa-calendar"></i> Bookings
                 </a>
-                <a href="#" class="sidebar-link" data-tab="plans">
+                <a href="#plans" class="sidebar-link" data-tab="plans">
                     <i class="fas fa-tags"></i> Plans
                 </a>
             </nav>
@@ -52,69 +52,142 @@
                 </div>
             </header>
 
-            <!-- Stats -->
-            <div class="dashboard-stats">
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-users"></i></div>
-                    <div class="stat-content">
-                        <h3 id="total-users">0</h3>
-                        <p>Total Users</p>
+            <!-- Dashboard Tab -->
+            <div class="admin-tab active" id="tab-dashboard">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-content">
+                            <h3 id="total-users">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="stat-content">
+                            <h3 id="total-bookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-content">
+                            <h3 id="total-revenue">$0</h3>
+                            <p>Monthly Revenue</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+                        <div class="stat-content">
+                            <h3 id="total-trainers">0</h3>
+                            <p>Active Trainers</p>
+                        </div>
                     </div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
-                    <div class="stat-content">
-                        <h3 id="total-bookings">0</h3>
-                        <p>Total Bookings</p>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-users"></i> Recent Users</h2>
+                        </div>
+                        <div class="card-content">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr><th>User</th><th>Email</th><th>Plan</th><th>Joined</th></tr>
+                                </thead>
+                                <tbody id="users-table">
+                                    <tr><td colspan="4" class="empty-text">No users yet</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
-                    <div class="stat-content">
-                        <h3 id="total-revenue">$0</h3>
-                        <p>Monthly Revenue</p>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
-                    <div class="stat-content">
-                        <h3 id="total-trainers">0</h3>
-                        <p>Active Trainers</p>
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-calendar"></i> Recent Bookings</h2>
+                        </div>
+                        <div class="card-content">
+                            <div id="bookings-list">
+                                <p class="empty-text">No bookings yet</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Main Grid -->
-            <div class="dashboard-grid">
+            <!-- Users Tab -->
+            <div class="admin-tab" id="tab-users">
                 <div class="dashboard-card">
                     <div class="card-header">
-                        <h2><i class="fas fa-users"></i> Recent Users</h2>
+                        <h2><i class="fas fa-users"></i> All Users</h2>
                     </div>
                     <div class="card-content">
                         <table class="admin-table">
                             <thead>
-                                <tr>
-                                    <th>User</th>
-                                    <th>Email</th>
-                                    <th>Plan</th>
-                                    <th>Joined</th>
-                                </tr>
+                                <tr><th>User</th><th>Email</th><th>Plan</th><th>Status</th><th>Actions</th></tr>
                             </thead>
-                            <tbody id="users-table">
-                                <tr><td colspan="4" class="empty-cell">No users yet</td></tr>
+                            <tbody id="all-users-table">
+                                <tr><td colspan="5" class="empty-text">No users yet</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+            </div>
 
+            <!-- Trainers Tab -->
+            <div class="admin-tab" id="tab-trainers">
                 <div class="dashboard-card">
                     <div class="card-header">
-                        <h2><i class="fas fa-calendar"></i> Recent Bookings</h2>
+                        <h2><i class="fas fa-user-tie"></i> All Trainers</h2>
                     </div>
                     <div class="card-content">
-                        <div class="booking-list" id="bookings-list">
-                            <p class="empty-text">No bookings yet</p>
-                        </div>
+                        <table class="admin-table">
+                            <thead>
+                                <tr><th>Trainer</th><th>Specialty</th><th>Classes</th><th>Rating</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="trainers-table">
+                                <tr><td colspan="5" class="empty-text">No trainers yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div class="admin-tab" id="tab-bookings">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calendar"></i> All Bookings</h2>
+                    </div>
+                    <div class="card-content">
+                        <table class="admin-table">
+                            <thead>
+                                <tr><th>User</th><th>Class</th><th>Trainer</th><th>Date</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="all-bookings-table">
+                                <tr><td colspan="5" class="empty-text">No bookings yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plans Tab -->
+            <div class="admin-tab" id="tab-plans">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-tags"></i> Membership Plans</h2>
+                    </div>
+                    <div class="card-content">
+                        <table class="admin-table">
+                            <thead>
+                                <tr><th>Plan</th><th>Price</th><th>Features</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="plans-table">
+                                <tr><td>Basic</td><td>Free</td><td>Limited access</td><td>-</td></tr>
+                                <tr><td>Premium</td><td>$59.99/mo</td><td>Full access</td><td>-</td></tr>
+                                <tr><td>VIP</td><td>$99.99/mo</td><td>All access + VIP</td><td>-</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
